@@ -34,8 +34,23 @@
     }
   ],
   "activities": {
-    "upcoming": [],
-    "current": []
+    "upcoming": [
+      {
+        "id": "id_nj2lba71morq9bya",
+        "title": "رحلة الى مكة",
+        "description": "",
+        "location": "",
+        "datetime": "2027-04-20T13:48:00.000Z"
+      }
+    ],
+    "current": [
+      {
+        "id": "id_03znwrnemorq8lkz",
+        "title": "الحلقات",
+        "description": "",
+        "location": ""
+      }
+    ]
   },
   "footer": {
     "about": "رسالتنا أن نكون صحبة قرآنية تعين على الحفظ والعمل بكتاب الله.",
