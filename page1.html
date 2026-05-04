@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>الإنجازات — مركز الفوزان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-watermark" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="pectirs/alfwzan.jpeg" alt="شعار الفوزان" onerror="this.parentElement.classList.add('no-logo'); this.remove();" />
+          <span class="brand-fallback"></span>
+        </span>
+        <span class="brand-text"><strong>الفوزان</strong><em>لتحفيظ القرآن الكريم</em></span>
+      </a>
+      <nav class="primary-nav">
+        <a href="index.html" class="nav-link" data-testid="nav-home">الرئيسية</a>
+        <a href="page1.html" class="nav-link active" data-testid="nav-achievements">الإنجازات</a>
+        <a href="page2.html" class="nav-link" data-testid="nav-activities">الأنشطة</a>
+        <a href="admin.html" class="nav-link nav-admin" data-testid="nav-admin">دخول المشرف</a>
+      </nav>
+      <button class="menu-toggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">إنجازاتنا</span>
+        <h1>تكريمات الطلاب وشهاداتهم</h1>
+        <p class="lead">مجموعة مختارة من تكريمات طلابنا المتميزين، شهادات الإجازة، ذكريات الرحلات، والمراكز الأولى في المسابقات القرآنية.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filters" data-testid="achievement-filters">
+          <button class="chip active" data-filter="all" data-testid="filter-all">الكل</button>
+          <button class="chip" data-filter="honors" data-testid="filter-honors">تكريمات</button>
+          <button class="chip" data-filter="certificates" data-testid="filter-certificates">شهادات</button>
+          <button class="chip" data-filter="trips" data-testid="filter-trips">رحلات</button>
+          <button class="chip" data-filter="competitions" data-testid="filter-competitions">مسابقات</button>
+        </div>
+
+        <div class="gallery" id="gallery" data-testid="achievements-gallery">
+          <!-- بطاقات الإنجازات تُحقن بـ JS -->
+        </div>
+
+        <div class="empty-state" id="emptyState" data-testid="empty-state" hidden>
+          <p>لا توجد عناصر لعرضها في هذا التصنيف بعد.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden data-testid="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" alt="" />
+      <div class="lightbox-meta">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-bottom"><span>© مركز الفوزان لتحفيظ القرآن الكريم</span></div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/page1.js"></script>
+</body>
+</html>
