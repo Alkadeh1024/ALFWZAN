@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-
 <body class="admin-body">
   <div class="bg-watermark" aria-hidden="true"></div>
 
@@ -22,7 +21,6 @@
         </span>
         <span class="brand-text"><strong>الفوزان</strong><em>لتحفيظ القرآن الكريم</em></span>
       </a>
-
       <nav class="primary-nav">
         <a href="index.html" class="nav-link">الرئيسية</a>
         <a href="page1.html" class="nav-link">الإنجازات</a>
@@ -35,42 +33,37 @@
   <main>
 
     <!-- LOGIN -->
-    <section class="section" id="loginSection">
+    <section class="section" id="loginSection" data-testid="login-section">
       <div class="container narrow">
         <div class="auth-card">
           <span class="kicker">لوحة المشرف</span>
           <h1>تسجيل دخول المشرف</h1>
-
-          <form id="loginForm" class="form">
+          <p class="muted">الرجاء إدخال بيانات الدخول الخاصة بمشرف موقع مركز الفوزان.</p>
+          <form id="loginForm" class="form" data-testid="login-form">
             <label class="field">
               <span>اسم المستخدم</span>
-              <input type="text" id="loginUser" required />
+              <input type="text" id="loginUser" autocomplete="username" required data-testid="login-username" />
             </label>
-
             <label class="field">
               <span>كلمة المرور</span>
-              <input type="password" id="loginPass" required />
+              <input type="password" id="loginPass" autocomplete="current-password" required data-testid="login-password" />
             </label>
-
-            <div class="form-error" id="loginError" hidden></div>
-
-            <button type="submit" class="btn btn-primary btn-lg">دخول</button>
+            <div class="form-error" id="loginError" data-testid="login-error" hidden></div>
+            <button type="submit" class="btn btn-primary btn-lg" data-testid="login-submit">دخول</button>
           </form>
         </div>
       </div>
     </section>
 
     <!-- DASHBOARD -->
-    <section class="section" id="dashboardSection" hidden>
+    <section class="section" id="dashboardSection" data-testid="dashboard-section" hidden>
       <div class="container">
-
         <div class="dash-head">
           <div>
             <span class="kicker">مرحباً بك أيها المشرف</span>
             <h1>لوحة التحكم</h1>
-            <p class="muted">عدّل أي نص أو صورة في الموقع.</p>
+            <p class="muted">عدّل أي نص أو صورة في الموقع. اضغط "حفظ ونشر" لرفع التعديلات على GitHub.</p>
           </div>
-
           <div class="dash-actions">
             <button class="btn btn-ghost" id="btnGitSettings">إعدادات GitHub</button>
             <button class="btn btn-primary" id="btnPublish">حفظ ونشر</button>
@@ -79,12 +72,42 @@
         </div>
 
         <div class="tabs">
-          <button class="tab active" data-tab="achievements">الإنجازات</button>
+          <button class="tab active" data-tab="hero">الواجهة</button>
+          <button class="tab" data-tab="about">لمحة عنا</button>
+          <button class="tab" data-tab="register">التسجيل</button>
+          <button class="tab" data-tab="achievements">الإنجازات</button>
+          <button class="tab" data-tab="activities">الأنشطة</button>
+          <button class="tab" data-tab="footer">التذييل</button>
         </div>
 
-        <!-- ACHIEVEMENTS -->
-        <div class="tab-panel active" data-panel="achievements">
+        <!-- HERO -->
+        <div class="tab-panel active" data-panel="hero">
+          <div class="panel-card">
+            <h3>قسم الترحيب الرئيسي</h3>
+            <label class="field"><span>العنوان الرئيسي</span><input type="text" data-bind="hero.title" /></label>
+            <label class="field"><span>الوصف</span><textarea rows="3" data-bind="hero.lead"></textarea></label>
+          </div>
+        </div>
 
+        <!-- ABOUT -->
+        <div class="tab-panel" data-panel="about">
+          <div class="panel-card">
+            <h3>لمحة عنا</h3>
+            <label class="field"><span>عنوان القسم</span><input type="text" data-bind="about.title" /></label>
+            <label class="field"><span>الفقرة الأولى</span><textarea rows="4" data-bind="about.paragraph1"></textarea></label>
+          </div>
+        </div>
+
+        <!-- REGISTER -->
+        <div class="tab-panel" data-panel="register">
+          <div class="panel-card">
+            <h3>قسم التسجيل</h3>
+            <input type="text" data-bind="register.title" />
+          </div>
+        </div>
+
+        <!-- ACHIEVEMENTS (تم التعديل فقط هنا) -->
+        <div class="tab-panel" data-panel="achievements">
           <div class="panel-card">
             <div class="panel-card-head">
               <h3>صور وإنجازات الطلاب</h3>
@@ -94,7 +117,7 @@
                 <input type="file" accept="image/*" id="achievementImageInput" hidden />
               </label>
 
-              <!-- ✅ إضافة فيديو بدون تغيير أي شيء -->
+              <!-- إضافة فيديو -->
               <label class="btn btn-outline">
                 إضافة فيديو
                 <input type="file" accept="video/*" id="achievementVideoInput" hidden />
@@ -102,100 +125,67 @@
 
             </div>
 
-            <p class="muted small">
-              اختر صورة أو فيديو لكل إنجاز مع عنوان ووصف.
-            </p>
-
             <div class="admin-list" id="adminAchList"></div>
           </div>
-
         </div>
 
       </div>
     </section>
-
   </main>
 
-  <!-- ✅ LIGHTBOX (عرض + زوم + فيديو) -->
+  <!-- LIGHTBOX (إضافة فقط) -->
   <div class="lightbox" id="lightbox" hidden>
-
-    <button class="lightbox-close" id="lightboxClose">×</button>
+    <button class="lightbox-close" onclick="closeLB()">×</button>
 
     <div class="lightbox-controls">
-      <button id="zoomInBtn">+</button>
-      <button id="zoomOutBtn">−</button>
-      <button id="resetZoomBtn">⟳</button>
+      <button onclick="zoomIn()">+</button>
+      <button onclick="zoomOut()">−</button>
+      <button onclick="resetZoom()">⟳</button>
     </div>
 
     <div class="lightbox-inner">
-
-      <img id="lightboxImg" alt="" />
-
-      <video id="lightboxVideo" controls hidden>
-        <source id="lightboxVideoSource" src="">
-      </video>
-
-      <div class="lightbox-meta">
-        <h3 id="lightboxTitle"></h3>
-        <p id="lightboxDesc"></p>
-      </div>
-
+      <img id="lbImg" />
+      <video id="lbVideo" controls hidden></video>
     </div>
   </div>
 
-  <!-- JS -->
-  <script src="js/common.js"></script>
-  <script src="js/admin.js"></script>
-
-  <!-- ✅ تشغيل العرض + الزوم -->
   <script>
     let zoom = 1;
+    const lb = document.getElementById("lightbox");
+    const img = document.getElementById("lbImg");
+    const vid = document.getElementById("lbVideo");
 
-    const lightbox = document.getElementById("lightbox");
-    const img = document.getElementById("lightboxImg");
-    const video = document.getElementById("lightboxVideo");
-    const videoSrc = document.getElementById("lightboxVideoSource");
-
-    function applyZoom(){
-      img.style.transform = `scale(${zoom})`;
-      video.style.transform = `scale(${zoom})`;
-    }
-
-    document.getElementById("zoomInBtn").onclick = () => { zoom += 0.2; applyZoom(); };
-    document.getElementById("zoomOutBtn").onclick = () => { zoom = Math.max(1, zoom - 0.2); applyZoom(); };
-    document.getElementById("resetZoomBtn").onclick = () => { zoom = 1; applyZoom(); };
+    function apply(){ img.style.transform = vid.style.transform = `scale(${zoom})`; }
 
     function openImage(src){
       zoom = 1;
-      lightbox.hidden = false;
+      lb.hidden = false;
       img.hidden = false;
-      video.hidden = true;
+      vid.hidden = true;
       img.src = src;
-      applyZoom();
+      apply();
     }
 
     function openVideo(src){
       zoom = 1;
-      lightbox.hidden = false;
+      lb.hidden = false;
       img.hidden = true;
-      video.hidden = false;
-      videoSrc.src = src;
-      video.load();
-      applyZoom();
+      vid.hidden = false;
+      vid.src = src;
+      vid.load();
+      apply();
     }
 
-    document.getElementById("lightboxClose").onclick = () => {
-      lightbox.hidden = true;
-      video.pause();
-    };
+    function closeLB(){ lb.hidden = true; vid.pause(); }
 
-    lightbox.onclick = (e)=>{
-      if(e.target === lightbox){
-        lightbox.hidden = true;
-        video.pause();
-      }
-    };
+    function zoomIn(){ zoom += .2; apply(); }
+    function zoomOut(){ zoom = Math.max(1, zoom - .2); apply(); }
+    function resetZoom(){ zoom = 1; apply(); }
+
+    lb.onclick = e => { if(e.target === lb) closeLB(); }
   </script>
 
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
 </body>
 </html>
