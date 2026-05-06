@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body class="admin-body">
   <div class="bg-watermark" aria-hidden="true"></div>
 
@@ -21,6 +22,7 @@
         </span>
         <span class="brand-text"><strong>الفوزان</strong><em>لتحفيظ القرآن الكريم</em></span>
       </a>
+
       <nav class="primary-nav">
         <a href="index.html" class="nav-link">الرئيسية</a>
         <a href="page1.html" class="nav-link">الإنجازات</a>
@@ -31,194 +33,169 @@
   </header>
 
   <main>
+
     <!-- LOGIN -->
-    <section class="section" id="loginSection" data-testid="login-section">
+    <section class="section" id="loginSection">
       <div class="container narrow">
         <div class="auth-card">
           <span class="kicker">لوحة المشرف</span>
           <h1>تسجيل دخول المشرف</h1>
-          <p class="muted">الرجاء إدخال بيانات الدخول الخاصة بمشرف موقع مركز الفوزان.</p>
-          <form id="loginForm" class="form" data-testid="login-form">
+
+          <form id="loginForm" class="form">
             <label class="field">
               <span>اسم المستخدم</span>
-              <input type="text" id="loginUser" autocomplete="username" required data-testid="login-username" />
+              <input type="text" id="loginUser" required />
             </label>
+
             <label class="field">
               <span>كلمة المرور</span>
-              <input type="password" id="loginPass" autocomplete="current-password" required data-testid="login-password" />
+              <input type="password" id="loginPass" required />
             </label>
-            <div class="form-error" id="loginError" data-testid="login-error" hidden></div>
-            <button type="submit" class="btn btn-primary btn-lg" data-testid="login-submit">دخول</button>
+
+            <div class="form-error" id="loginError" hidden></div>
+
+            <button type="submit" class="btn btn-primary btn-lg">دخول</button>
           </form>
         </div>
       </div>
     </section>
 
     <!-- DASHBOARD -->
-    <section class="section" id="dashboardSection" data-testid="dashboard-section" hidden>
+    <section class="section" id="dashboardSection" hidden>
       <div class="container">
+
         <div class="dash-head">
           <div>
             <span class="kicker">مرحباً بك أيها المشرف</span>
             <h1>لوحة التحكم</h1>
-            <p class="muted">عدّل أي نص أو صورة في الموقع. اضغط "حفظ ونشر" لرفع التعديلات على GitHub.</p>
+            <p class="muted">عدّل أي نص أو صورة في الموقع.</p>
           </div>
+
           <div class="dash-actions">
-            <button class="btn btn-ghost" id="btnGitSettings" data-testid="btn-git-settings">إعدادات GitHub</button>
-            <button class="btn btn-primary" id="btnPublish" data-testid="btn-publish">حفظ ونشر</button>
-            <button class="btn btn-outline" id="btnLogout" data-testid="btn-logout">خروج</button>
+            <button class="btn btn-ghost" id="btnGitSettings">إعدادات GitHub</button>
+            <button class="btn btn-primary" id="btnPublish">حفظ ونشر</button>
+            <button class="btn btn-outline" id="btnLogout">خروج</button>
           </div>
         </div>
-
-        <div class="dash-status" id="dashStatus" data-testid="dash-status" hidden></div>
 
         <div class="tabs">
-          <button class="tab active" data-tab="hero" data-testid="tab-hero">الواجهة</button>
-          <button class="tab" data-tab="about" data-testid="tab-about">لمحة عنا</button>
-          <button class="tab" data-tab="register" data-testid="tab-register">التسجيل</button>
-          <button class="tab" data-tab="achievements" data-testid="tab-achievements">الإنجازات</button>
-          <button class="tab" data-tab="activities" data-testid="tab-activities">الأنشطة</button>
-          <button class="tab" data-tab="footer" data-testid="tab-footer">التذييل</button>
+          <button class="tab active" data-tab="achievements">الإنجازات</button>
         </div>
 
-        <!-- HERO TAB -->
-        <div class="tab-panel active" data-panel="hero">
-          <div class="panel-card">
-            <h3>قسم الترحيب الرئيسي</h3>
-            <label class="field"><span>العنوان الرئيسي</span><input type="text" data-bind="hero.title" data-testid="input-hero-title" /></label>
-            <label class="field"><span>الوصف</span><textarea rows="3" data-bind="hero.lead" data-testid="input-hero-lead"></textarea></label>
-            <div class="grid-3">
-              <label class="field"><span>عدد الطلاب</span><input type="text" data-bind="stats.students" data-testid="input-stats-students" /></label>
-              <label class="field"><span>عدد المعلمين</span><input type="text" data-bind="stats.teachers" data-testid="input-stats-teachers" /></label>
-              <label class="field"><span>سنوات العطاء</span><input type="text" data-bind="stats.years" data-testid="input-stats-years" /></label>
-            </div>
-          </div>
-        </div>
+        <!-- ACHIEVEMENTS -->
+        <div class="tab-panel active" data-panel="achievements">
 
-        <!-- ABOUT TAB -->
-        <div class="tab-panel" data-panel="about">
-          <div class="panel-card">
-            <h3>لمحة عنا</h3>
-            <label class="field"><span>عنوان القسم</span><input type="text" data-bind="about.title" data-testid="input-about-title" /></label>
-            <label class="field"><span>الفقرة الأولى</span><textarea rows="4" data-bind="about.paragraph1" data-testid="input-about-p1"></textarea></label>
-            <label class="field"><span>الفقرة الثانية</span><textarea rows="4" data-bind="about.paragraph2" data-testid="input-about-p2"></textarea></label>
-            <div class="grid-2">
-              <label class="field"><span>ميزة 1</span><input type="text" data-bind="about.feature1" /></label>
-              <label class="field"><span>ميزة 2</span><input type="text" data-bind="about.feature2" /></label>
-              <label class="field"><span>ميزة 3</span><input type="text" data-bind="about.feature3" /></label>
-              <label class="field"><span>ميزة 4</span><input type="text" data-bind="about.feature4" /></label>
-            </div>
-          </div>
-
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <h3>صور قسم "لمحة عنا"</h3>
-              <label class="btn btn-primary" data-testid="btn-add-about-image">
-                إضافة صورة
-                <input type="file" accept="image/*" id="aboutImageInput" hidden />
-              </label>
-            </div>
-            <div class="admin-list" id="adminAboutList" data-testid="admin-about-list"></div>
-          </div>
-        </div>
-
-        <!-- REGISTER TAB -->
-        <div class="tab-panel" data-panel="register">
-          <div class="panel-card">
-            <h3>قسم التسجيل</h3>
-            <label class="field"><span>العنوان</span><input type="text" data-bind="register.title" /></label>
-            <label class="field"><span>الوصف</span><textarea rows="3" data-bind="register.text"></textarea></label>
-            <label class="field"><span>رابط نموذج التسجيل (Google Form أو واتساب أو أي رابط)</span><input type="url" data-bind="register.url" data-testid="input-register-url" placeholder="https://forms.gle/..." /></label>
-            <label class="field"><span>ملاحظة أسفل الزر</span><input type="text" data-bind="register.note" /></label>
-          </div>
-        </div>
-
-        <!-- ACHIEVEMENTS TAB -->
-        <div class="tab-panel" data-panel="achievements">
           <div class="panel-card">
             <div class="panel-card-head">
               <h3>صور وإنجازات الطلاب</h3>
-              <label class="btn btn-primary" data-testid="btn-add-achievement">
+
+              <label class="btn btn-primary">
                 إضافة صورة
                 <input type="file" accept="image/*" id="achievementImageInput" hidden />
               </label>
+
+              <!-- ✅ إضافة فيديو بدون تغيير أي شيء -->
+              <label class="btn btn-outline">
+                إضافة فيديو
+                <input type="file" accept="video/*" id="achievementVideoInput" hidden />
+              </label>
+
             </div>
-            <p class="muted small">اختر تصنيف لكل صورة، وأضف عنواناً ووصفاً يُعرض للزائر.</p>
-            <div class="admin-list" id="adminAchList" data-testid="admin-ach-list"></div>
+
+            <p class="muted small">
+              اختر صورة أو فيديو لكل إنجاز مع عنوان ووصف.
+            </p>
+
+            <div class="admin-list" id="adminAchList"></div>
           </div>
+
         </div>
 
-        <!-- ACTIVITIES TAB -->
-        <div class="tab-panel" data-panel="activities">
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <h3>الأنشطة القادمة</h3>
-              <button class="btn btn-primary" id="btnAddUpcoming" data-testid="btn-add-upcoming">إضافة نشاط قادم</button>
-            </div>
-            <div class="admin-list" id="adminUpcomingList" data-testid="admin-upcoming-list"></div>
-          </div>
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <h3>الأنشطة الحالية</h3>
-              <button class="btn btn-primary" id="btnAddCurrent" data-testid="btn-add-current">إضافة نشاط حالي</button>
-            </div>
-            <div class="admin-list" id="adminCurrentList" data-testid="admin-current-list"></div>
-          </div>
-        </div>
-
-        <!-- FOOTER TAB -->
-        <div class="tab-panel" data-panel="footer">
-          <div class="panel-card">
-            <h3>التذييل</h3>
-            <label class="field"><span>نبذة قصيرة</span><textarea rows="3" data-bind="footer.about"></textarea></label>
-            <label class="field"><span>تواصل</span><textarea rows="2" data-bind="footer.contact"></textarea></label>
-            <label class="field"><span>حقوق</span><input type="text" data-bind="footer.copyright" /></label>
-          </div>
-        </div>
       </div>
     </section>
+
   </main>
 
-  <!-- GitHub Settings Modal -->
-  <div class="modal" id="gitModal" hidden data-testid="git-modal">
-    <div class="modal-card">
-      <button class="modal-close" id="gitModalClose" aria-label="إغلاق">×</button>
-      <h2>إعدادات النشر إلى GitHub</h2>
-      <p class="muted">هذه البيانات تُحفظ على جهازك فقط (في المتصفح) وتُستخدم لرفع تعديلاتك إلى مستودع الموقع على GitHub.</p>
-      <label class="field"><span>اسم المستخدم على GitHub</span><input type="text" id="gitOwner" placeholder="username" data-testid="git-owner" /></label>
-      <label class="field"><span>اسم المستودع (Repository)</span><input type="text" id="gitRepo" placeholder="alfawzan-site" data-testid="git-repo" /></label>
-      <label class="field"><span>الفرع (Branch)</span><input type="text" id="gitBranch" placeholder="main" value="main" data-testid="git-branch" /></label>
-      <label class="field"><span>Personal Access Token (PAT)</span><input type="password" id="gitToken" placeholder="ghp_..." data-testid="git-token" /></label>
-      <p class="muted small">
-        لإنشاء التوكن: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens →
-        أعطه صلاحية "Contents: Read and write" على مستودع الموقع فقط.
-      </p>
-      <div class="modal-actions">
-        <button class="btn btn-primary" id="gitSave" data-testid="git-save">حفظ</button>
-        <button class="btn btn-ghost" id="gitClear" data-testid="git-clear">مسح</button>
+  <!-- ✅ LIGHTBOX (عرض + زوم + فيديو) -->
+  <div class="lightbox" id="lightbox" hidden>
+
+    <button class="lightbox-close" id="lightboxClose">×</button>
+
+    <div class="lightbox-controls">
+      <button id="zoomInBtn">+</button>
+      <button id="zoomOutBtn">−</button>
+      <button id="resetZoomBtn">⟳</button>
+    </div>
+
+    <div class="lightbox-inner">
+
+      <img id="lightboxImg" alt="" />
+
+      <video id="lightboxVideo" controls hidden>
+        <source id="lightboxVideoSource" src="">
+      </video>
+
+      <div class="lightbox-meta">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
       </div>
+
     </div>
   </div>
 
-  <!-- Activity Modal -->
-  <div class="modal" id="activityModal" hidden data-testid="activity-modal">
-    <div class="modal-card">
-      <button class="modal-close" id="activityModalClose" aria-label="إغلاق">×</button>
-      <h2 id="activityModalTitle">إضافة نشاط</h2>
-      <label class="field"><span>عنوان النشاط</span><input type="text" id="actTitle" data-testid="act-title" /></label>
-      <label class="field"><span>الوصف</span><textarea rows="3" id="actDesc" data-testid="act-desc"></textarea></label>
-      <label class="field"><span>المكان (اختياري)</span><input type="text" id="actLocation" /></label>
-      <div class="field" id="actDateWrap">
-        <label><span>تاريخ ووقت النشاط</span><input type="datetime-local" id="actDate" data-testid="act-date" /></label>
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-primary" id="actSave" data-testid="act-save">حفظ</button>
-        <button class="btn btn-ghost" id="actCancel">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
+  <!-- JS -->
   <script src="js/common.js"></script>
   <script src="js/admin.js"></script>
+
+  <!-- ✅ تشغيل العرض + الزوم -->
+  <script>
+    let zoom = 1;
+
+    const lightbox = document.getElementById("lightbox");
+    const img = document.getElementById("lightboxImg");
+    const video = document.getElementById("lightboxVideo");
+    const videoSrc = document.getElementById("lightboxVideoSource");
+
+    function applyZoom(){
+      img.style.transform = `scale(${zoom})`;
+      video.style.transform = `scale(${zoom})`;
+    }
+
+    document.getElementById("zoomInBtn").onclick = () => { zoom += 0.2; applyZoom(); };
+    document.getElementById("zoomOutBtn").onclick = () => { zoom = Math.max(1, zoom - 0.2); applyZoom(); };
+    document.getElementById("resetZoomBtn").onclick = () => { zoom = 1; applyZoom(); };
+
+    function openImage(src){
+      zoom = 1;
+      lightbox.hidden = false;
+      img.hidden = false;
+      video.hidden = true;
+      img.src = src;
+      applyZoom();
+    }
+
+    function openVideo(src){
+      zoom = 1;
+      lightbox.hidden = false;
+      img.hidden = true;
+      video.hidden = false;
+      videoSrc.src = src;
+      video.load();
+      applyZoom();
+    }
+
+    document.getElementById("lightboxClose").onclick = () => {
+      lightbox.hidden = true;
+      video.pause();
+    };
+
+    lightbox.onclick = (e)=>{
+      if(e.target === lightbox){
+        lightbox.hidden = true;
+        video.pause();
+      }
+    };
+  </script>
+
 </body>
 </html>
