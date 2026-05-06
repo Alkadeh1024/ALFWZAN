@@ -38,7 +38,6 @@
   </header>
 
   <main>
-    <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
@@ -64,7 +63,6 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-head">
@@ -82,14 +80,11 @@
               <li><span class="dot"></span><span data-edit="about.feature4">رحلات وفعاليات سنوية</span></li>
             </ul>
           </div>
-          <div class="about-gallery" id="aboutGallery" data-testid="about-gallery">
-            <!-- صور لمحة عنا تُحقن بـ JS -->
-          </div>
+          <div class="about-gallery" id="aboutGallery" data-testid="about-gallery"></div>
         </div>
       </div>
     </section>
 
-    <!-- REGISTRATION -->
     <section id="register" class="section section-alt">
       <div class="container">
         <div class="register-card">
@@ -138,6 +133,49 @@
       <span data-edit="footer.copyright">© مركز الفوزان لتحفيظ القرآن الكريم — جميع الحقوق محفوظة</span>
     </div>
   </footer>
+
+  <!-- IMAGE ZOOM -->
+  <div id="imgViewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);align-items:center;justify-content:center;z-index:99999;">
+    <button id="closeImg" style="position:absolute;top:20px;left:20px;font-size:30px;background:none;color:#fff;border:0;">×</button>
+    <img id="zoomImg" style="max-width:90%;max-height:90%;transform:scale(1);transition:.2s;" />
+    <div style="position:absolute;bottom:20px;display:flex;gap:10px;">
+      <button id="inBtn">+</button>
+      <button id="outBtn">-</button>
+      <button id="resetBtn">reset</button>
+    </div>
+  </div>
+
+  <script>
+    let scale = 1;
+    const viewer = document.getElementById("imgViewer");
+    const zoomImg = document.getElementById("zoomImg");
+
+    document.addEventListener("click", (e)=>{
+      if(e.target.tagName === "IMG" && e.target.id !== "zoomImg"){
+        zoomImg.src = e.target.src;
+        viewer.style.display = "flex";
+        scale = 1;
+        zoomImg.style.transform = "scale(1)";
+      }
+    });
+
+    document.getElementById("closeImg").onclick = ()=> viewer.style.display = "none";
+
+    document.getElementById("inBtn").onclick = ()=>{
+      scale += 0.2;
+      zoomImg.style.transform = `scale(${scale})`;
+    };
+
+    document.getElementById("outBtn").onclick = ()=>{
+      scale = Math.max(1, scale - 0.2);
+      zoomImg.style.transform = `scale(${scale})`;
+    };
+
+    document.getElementById("resetBtn").onclick = ()=>{
+      scale = 1;
+      zoomImg.style.transform = "scale(1)";
+    };
+  </script>
 
   <script src="js/common.js"></script>
   <script src="js/index.js"></script>
