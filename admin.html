@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-
 <body class="admin-body">
   <div class="bg-watermark" aria-hidden="true"></div>
 
@@ -17,12 +16,11 @@
     <div class="container nav">
       <a href="index.html" class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <img src="pectirs/alfwzan.jpeg" alt="شعار الفوزان" />
+          <img src="pectirs/alfwzan.jpeg" alt="شعار الفوزان" onerror="this.parentElement.classList.add('no-logo'); this.remove();" />
           <span class="brand-fallback"></span>
         </span>
         <span class="brand-text"><strong>الفوزان</strong><em>لتحفيظ القرآن الكريم</em></span>
       </a>
-
       <nav class="primary-nav">
         <a href="index.html" class="nav-link">الرئيسية</a>
         <a href="page1.html" class="nav-link">الإنجازات</a>
@@ -33,8 +31,6 @@
   </header>
 
   <main>
-
-    <!-- LOGIN -->
     <section class="section" id="loginSection">
       <div class="container narrow">
         <div class="auth-card">
@@ -58,64 +54,48 @@
       </div>
     </section>
 
-    <!-- DASHBOARD -->
     <section class="section" id="dashboardSection" hidden>
       <div class="container">
 
-        <div class="dash-head">
-          <div>
-            <h1>لوحة التحكم</h1>
-          </div>
-        </div>
-
         <div class="tabs">
-          <button class="tab active" data-tab="achievements">الإنجازات</button>
+          <button class="tab active">الإنجازات</button>
         </div>
 
-        <!-- ACHIEVEMENTS -->
         <div class="tab-panel active">
-
           <div class="panel-card">
-
             <div class="panel-card-head">
-              <h3>الإنجازات</h3>
+              <h3>صور وإنجازات الطلاب</h3>
 
               <label class="btn btn-primary">
                 إضافة صورة
                 <input type="file" accept="image/*" id="achievementImageInput" hidden />
               </label>
 
+              <!-- إضافة فيديو بدون تغيير أي شيء -->
               <label class="btn btn-outline">
                 إضافة فيديو
                 <input type="file" accept="video/*" id="achievementVideoInput" hidden />
               </label>
+
             </div>
 
             <div class="admin-list" id="adminAchList"></div>
-
           </div>
-
         </div>
 
       </div>
     </section>
-
   </main>
 
-  <!-- LIGHTBOX (آمن بدون ما يكسر التنقل) -->
-  <div class="lightbox" id="lightbox" hidden>
-    <button onclick="closeLB()">×</button>
-
-    <div>
+  <!-- Lightbox (إضافة فقط) -->
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-inner">
       <img id="lbImg" />
       <video id="lbVideo" controls hidden></video>
     </div>
   </div>
 
   <script>
-    // حماية من كسر التنقل
-    let zoom = 1;
-
     const lb = document.getElementById("lightbox");
     const img = document.getElementById("lbImg");
     const vid = document.getElementById("lbVideo");
@@ -135,18 +115,15 @@
       vid.load();
     }
 
-    function closeLB(){
-      lb.hidden = true;
-      vid.pause();
-    }
-
-    lb.addEventListener("click", e=>{
-      if(e.target === lb) closeLB();
-    });
+    lb.onclick = (e)=>{
+      if(e.target === lb){
+        lb.hidden = true;
+        vid.pause();
+      }
+    };
   </script>
 
   <script src="js/common.js"></script>
   <script src="js/admin.js"></script>
-
 </body>
 </html>
