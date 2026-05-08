@@ -1,105 +1,55 @@
-/* page2.js — صفحة الأنشطة + العداد التنازلي */
-(async function () {
-  const data = await window.AlFawzan.loadData();
-  const upcomingGrid = document.getElementById('upcomingGrid');
-  const currentGrid = document.getElementById('currentGrid');
-  const upEmpty = document.getElementById('upcomingEmpty');
-  const curEmpty = document.getElementById('currentEmpty');
+document.addEventListener('DOMContentLoaded', async ()=>{
+  await initCommon('act');
+  // i18n labels for the section headings
+  document.getElementById('curHead').textContent = t('sec_current');
+  document.getElementById('upHead').textContent  = t('sec_upcoming');
+  renderActivities();
+  setInterval(updateCountdowns, 1000);
+});
 
-  const upcoming = (data.activities && data.activities.upcoming) || [];
-  const current = (data.activities && data.activities.current) || [];
+function renderActivities(){
+  const cur = document.getElementById('currentGrid');
+  const up  = document.getElementById('upcomingGrid');
+  cur.innerHTML=''; up.innerHTML='';
+  const now = Date.now();
+  let cCount=0, uCount=0;
+  DATA.activities.forEach(a=>{
+    const start = a.startISO ? new Date(a.startISO).getTime() : 0;
+    const end   = a.endISO   ? new Date(a.endISO).getTime()   : 0;
+    const isCurrent = (start<=now && (!end || end>=now));
+    const isUpcoming = start>now;
+    if(!isCurrent && !isUpcoming) return;
+    const card = document.createElement('div');
+    card.className = 'activity-card ' + (isCurrent?'current':'upcoming');
+    card.setAttribute('data-testid', isCurrent?'activity-current':'activity-upcoming');
+    card.innerHTML = `
+      <span class="activity-tag">${isCurrent?t('tag_now'):t('tag_upcoming')}</span>
+      <h3>${escapeHTML(a.title||'')}</h3>
+      <p>${escapeHTML(a.desc||'')}</p>
+      <div class="activity-meta">${t('starts_at')}: ${fmtDateTime(a.startISO)}${a.endISO?(' — '+t('ends_at')+': '+fmtDateTime(a.endISO)):''}</div>
+      ${isUpcoming?`<div class="countdown" data-target="${a.startISO}" data-testid="countdown">
+        <div><b class="d">0</b><span>${t('cd_day')}</span></div>
+        <div><b class="h">0</b><span>${t('cd_hour')}</span></div>
+        <div><b class="m">0</b><span>${t('cd_min')}</span></div>
+        <div><b class="s">0</b><span>${t('cd_sec')}</span></div>
+      </div>`:''}`;
+    if(isCurrent){ cur.appendChild(card); cCount++ } else { up.appendChild(card); uCount++ }
+  });
+  if(!cCount) cur.innerHTML=`<div class="empty">${t('no_current')}</div>`;
+  if(!uCount) up.innerHTML=`<div class="empty">${t('no_upcoming')}</div>`;
+}
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-  }
-
-  function fmtDate(iso) {
-    if (!iso) return '';
-    try {
-      const d = new Date(iso);
-      return d.toLocaleString('ar-EG', {
-        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
-        hour: '2-digit', minute: '2-digit'
-      });
-    } catch (_) { return iso; }
-  }
-
-  // Render current
-  if (current.length === 0) {
-    curEmpty.hidden = false;
-  } else {
-    curEmpty.hidden = true;
-    currentGrid.innerHTML = current.map(act => `
-      <article class="activity-card current" data-testid="current-activity-card">
-        <span class="label">جارٍ الآن</span>
-        <h3>${escapeHtml(act.title || '')}</h3>
-        ${act.description ? `<p class="desc">${escapeHtml(act.description)}</p>` : ''}
-        ${act.location ? `<div class="meta">📍 ${escapeHtml(act.location)}</div>` : ''}
-      </article>
-    `).join('');
-  }
-
-  // Render upcoming
-  if (upcoming.length === 0) {
-    upEmpty.hidden = false;
-  } else {
-    upEmpty.hidden = true;
-    upcomingGrid.innerHTML = upcoming.map(act => `
-      <article class="activity-card upcoming" data-id="${act.id}" data-datetime="${act.datetime || ''}" data-testid="upcoming-activity-card">
-        <span class="label">قريباً</span>
-        <h3>${escapeHtml(act.title || '')}</h3>
-        ${act.description ? `<p class="desc">${escapeHtml(act.description)}</p>` : ''}
-        ${act.datetime ? `<div class="meta">🗓️ ${fmtDate(act.datetime)}</div>` : ''}
-        <div class="countdown" data-countdown="${act.datetime || ''}" data-testid="countdown">
-          <div class="countdown-cell"><strong data-cd="d">--</strong><span>يوم</span></div>
-          <div class="countdown-cell"><strong data-cd="h">--</strong><span>ساعة</span></div>
-          <div class="countdown-cell"><strong data-cd="m">--</strong><span>دقيقة</span></div>
-          <div class="countdown-cell"><strong data-cd="s">--</strong><span>ثانية</span></div>
-        </div>
-        ${act.location ? `<div class="meta">📍 ${escapeHtml(act.location)}</div>` : ''}
-      </article>
-    `).join('');
-  }
-
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
-  function tickCountdowns() {
-    document.querySelectorAll('.countdown').forEach(el => {
-      const target = el.getAttribute('data-countdown');
-      if (!target) return;
-      const tDate = new Date(target).getTime();
-      const now = Date.now();
-      const diff = tDate - now;
-
-      if (Number.isNaN(tDate)) return;
-      const d = el.querySelector('[data-cd="d"]');
-      const h = el.querySelector('[data-cd="h"]');
-      const m = el.querySelector('[data-cd="m"]');
-      const s = el.querySelector('[data-cd="s"]');
-
-      if (diff <= 0) {
-        el.classList.add('ended');
-        d.textContent = '00'; h.textContent = '00'; m.textContent = '00'; s.textContent = '00';
-        // غيّر اللصاقة إلى "بدأ"
-        const card = el.closest('.activity-card');
-        if (card) {
-          const lbl = card.querySelector('.label');
-          if (lbl && lbl.textContent !== 'بدأ النشاط') lbl.textContent = 'بدأ النشاط';
-        }
-        return;
-      }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-      d.textContent = pad(days);
-      h.textContent = pad(hrs);
-      m.textContent = pad(mins);
-      s.textContent = pad(secs);
-    });
-  }
-  tickCountdowns();
-  setInterval(tickCountdowns, 1000);
-})();
+function updateCountdowns(){
+  document.querySelectorAll('.countdown').forEach(c=>{
+    const target = new Date(c.dataset.target).getTime();
+    let diff = target - Date.now(); if(diff<0) diff=0;
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    c.querySelector('.d').textContent = d;
+    c.querySelector('.h').textContent = h;
+    c.querySelector('.m').textContent = m;
+    c.querySelector('.s').textContent = s;
+  });
+}

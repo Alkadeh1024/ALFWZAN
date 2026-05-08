@@ -1,38 +1,35 @@
-/* index.js — الصفحة الرئيسية */
-(async function () {
-  const data = await window.AlFawzan.loadData();
-  window.AlFawzan.applyEdits(data);
+/* index page */
+document.addEventListener('DOMContentLoaded', async ()=>{
+  await initCommon('home');
+  renderAboutGallery();
+});
 
-  // رابط التسجيل
-  const regLink = document.getElementById('registerLink');
-  if (regLink && data.register && data.register.url) {
-    regLink.setAttribute('href', data.register.url);
+async function renderAboutGallery(){
+  const wrap = document.getElementById('aboutGallery');
+  if(!wrap) return;
+  if(!DATA.aboutMedia.length){
+    wrap.innerHTML = '<div class="empty" data-testid="about-empty">لم تُضف صور أو فيديوهات بعد. يستطيع المشرف إضافتها من لوحة التحكم.</div>';
+    return;
   }
-
-  // معرض صور لمحة عنا
-  const aboutGallery = document.getElementById('aboutGallery');
-  const images = (data.about && data.about.images) || [];
-  if (aboutGallery) {
-    if (images.length === 0) {
-      aboutGallery.classList.add('empty');
-      aboutGallery.innerHTML = '<p>لم تُضَف صور بعد لقسم "لمحة عنا".</p>';
+  wrap.innerHTML = '';
+  for(const m of DATA.aboutMedia){
+    const url = await mediaUrl(m);
+    if(!url) continue;
+    const tile = document.createElement('div');
+    tile.className = 'media-tile-wrap';
+    tile.setAttribute('data-testid','about-media');
+    if(m.type==='image'){
+      const img = document.createElement('img');
+      img.src = url; img.alt = m.caption||''; img.loading='lazy';
+      img.addEventListener('click', ()=> openMediaLightbox('image', url, m.caption));
+      tile.appendChild(img);
     } else {
-      aboutGallery.innerHTML = '';
-      images.forEach(img => {
-        const fig = document.createElement('figure');
-        fig.className = 'about-img';
-        fig.innerHTML = `
-          <img src="${img.src}" alt="${(img.caption || '').replace(/"/g, '&quot;')}" loading="lazy" />
-          ${img.caption ? `<figcaption>${escapeHtml(img.caption)}</figcaption>` : ''}
-        `;
-        aboutGallery.appendChild(fig);
-      });
+      const v = document.createElement('video');
+      v.src = url; v.controls = true; v.preload='metadata';
+      tile.appendChild(v);
     }
+    tile.appendChild(buildExpandBtn(m, url));
+    wrap.appendChild(tile);
   }
+}
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-  }
-})();

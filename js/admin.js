@@ -1,464 +1,423 @@
-/* admin.js — لوحة المشرف
-   - تسجيل دخول بحساب وكلمة مرور (مخزّنة هنا)
-   - تعديل النصوص والصور
-   - حفظ ونشر إلى GitHub عبر REST API
-*/
-(function () {
-  // ====== بيانات الدخول ======
-  const ADMIN_USER = 'alfwzan@admin';
-  const ADMIN_PASS = 'Alfwzan1900';
-  const SESSION_KEY = 'alfawzan_admin_session';
-  const GIT_KEY = 'alfawzan_git_settings';
-  const DRAFT_KEY = window.AlFawzan.LOCAL_DRAFT_KEY;
+/* Admin dashboard (v2) — IndexedDB media + GitHub publish */
+document.addEventListener('DOMContentLoaded', async ()=>{
+  await initCommon('home');
+  document.body.classList.remove('editing');
+  if(isAdmin()){ showDash() } else { showLogin() }
+  document.getElementById('loginBtn').addEventListener('click', doLogin);
+  document.getElementById('pass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+});
 
-  // عناصر
-  const loginSection = document.getElementById('loginSection');
-  const dashboard = document.getElementById('dashboardSection');
-  const loginForm = document.getElementById('loginForm');
-  const loginErr = document.getElementById('loginError');
-  const dashStatus = document.getElementById('dashStatus');
-
-  let DATA = null;
-  let activityCtx = { type: null, id: null }; // type: upcoming|current
-
-  // ====== جلسة ======
-  function isLogged() {
-    return sessionStorage.getItem(SESSION_KEY) === '1';
-  }
-  function setLogged(v) {
-    if (v) sessionStorage.setItem(SESSION_KEY, '1');
-    else sessionStorage.removeItem(SESSION_KEY);
-  }
-
-  function showStatus(type, msg) {
-    dashStatus.hidden = false;
-    dashStatus.className = 'dash-status ' + type;
-    dashStatus.textContent = msg;
-    if (type === 'success') {
-      setTimeout(() => { dashStatus.hidden = true; }, 4000);
-    }
-  }
-
-  // ====== Login ======
-  loginForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const u = document.getElementById('loginUser').value.trim();
-    const p = document.getElementById('loginPass').value;
-    if (u === ADMIN_USER && p === ADMIN_PASS) {
-      setLogged(true);
-      loginErr.hidden = true;
-      enterDashboard();
-    } else {
-      loginErr.hidden = false;
-      loginErr.textContent = 'بيانات الدخول غير صحيحة. تأكّد من اسم المستخدم وكلمة المرور.';
-    }
+function doLogin(){
+  const u = document.getElementById('user').value.trim();
+  const p = document.getElementById('pass').value;
+  if(u===ADMIN_USER && p===ADMIN_PASS){ setAuth('admin'); showDash(); }
+  else if(u===TEACHER_USER && p===TEACHER_PASS){ setAuth('teacher'); location.href='teacher.html'; }
+  else document.getElementById('loginErr').style.display='block';
+}
+function showLogin(){ document.getElementById('loginView').style.display=''; document.getElementById('dashView').style.display='none'; }
+function showDash(){
+  document.getElementById('loginView').style.display='none';
+  document.getElementById('dashView').style.display='';
+  bindTabs();
+  renderAboutAdmin();
+  renderAchAdmin();
+  renderActAdmin();
+  renderHalaqatAdmin();
+  renderStudentsAdmin();
+  renderTextsAdmin();
+  bindData();
+  bindPublish();
+  document.getElementById('logoutLink').addEventListener('click', e=>{e.preventDefault();logout();});
+}
+function bindTabs(){
+  const links = document.querySelectorAll('.dash-side a[data-tab]');
+  links.forEach(a=>{
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      links.forEach(x=>x.classList.remove('active'));
+      a.classList.add('active');
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.getElementById('tab-'+a.dataset.tab).classList.add('active');
+    });
   });
+}
 
-  document.getElementById('btnLogout').addEventListener('click', () => {
-    setLogged(false);
+/* ====== Generic media tab (about + achievements share helpers) ====== */
+async function buildMediaThumb(item){
+  const card = document.createElement('div'); card.className='achievement-card';
+  const media = document.createElement('div'); media.className='media';
+  const url = await mediaUrl(item);
+  if(!url){ media.innerHTML='<div class="empty" style="margin:0">ملف مفقود</div>'; }
+  else if(item.type==='video'){
+    const v=document.createElement('video'); v.src=url; v.controls=true; v.preload='metadata'; media.appendChild(v);
+  } else {
+    const i=document.createElement('img'); i.src=url; i.alt=item.caption||item.title||''; media.appendChild(i);
+  }
+  card.appendChild(media);
+  return card;
+}
+
+/* ---- About media ---- */
+async function renderAboutAdmin(){
+  const list = document.getElementById('aboutList'); list.innerHTML='';
+  for(const m of DATA.aboutMedia){
+    const card = await buildMediaThumb(m);
+    card.classList.add('admin-card');
+    const body = document.createElement('div'); body.className='body';
+    body.innerHTML = `
+      <label class="inline-edit-label">${getLang()==='en'?'Caption':'الوصف'}</label>
+      <textarea class="inline-edit" rows="2" data-testid="about-caption-edit">${escapeHTML(m.caption||'')}</textarea>
+      <div class="card-status">${m.src?'<span class="badge-pub">منشور</span>':'<span class="badge-local">محلي — اضغط نشر</span>'}</div>
+    `;
+    card.appendChild(body);
+    const actions = document.createElement('div'); actions.className='actions';
+    actions.innerHTML = `
+      <button class="btn btn-sm btn-primary" data-act="save" data-testid="about-save">حفظ الوصف</button>
+      <button class="btn btn-sm btn-danger" data-act="del" data-testid="about-del">حذف</button>`;
+    const ta = body.querySelector('textarea');
+    actions.querySelector('[data-act="save"]').onclick = ()=>{
+      m.caption = ta.value;
+      saveStore(DATA);
+      toast('تم حفظ الوصف');
+    };
+    actions.querySelector('[data-act="del"]').onclick = async ()=>{
+      if(!confirm('هل تريد حذف هذا الوسيط نهائيا؟')) return;
+      if(m.src) addPendingDelete(m.src);
+      await idbDelete(m.id);
+      DATA.aboutMedia = DATA.aboutMedia.filter(x=>x.id!==m.id);
+      saveStore(DATA); renderAboutAdmin(); toast('تم الحذف');
+    };
+    card.appendChild(actions);
+    list.appendChild(card);
+  }
+  document.getElementById('aboutAdd').onclick = async ()=>{
+    const files = document.getElementById('aboutFiles').files;
+    const caption = document.getElementById('aboutCaption').value.trim();
+    if(!files.length){ toast('اختر ملفات أولا'); return; }
+    showOverlay('جاري معالجة الملفات...');
+    try{
+      let i=0;
+      for(const f of files){
+        i++;
+        document.getElementById('busyMsg').textContent = `معالجة ${i}/${files.length}: ${f.name}`;
+        const id = uid();
+        await idbPut(id, f);
+        DATA.aboutMedia.push({id, type:f.type.startsWith('video')?'video':'image', caption, ext:fileExt(f)});
+      }
+      saveStore(DATA);
+      document.getElementById('aboutFiles').value='';
+      document.getElementById('aboutCaption').value='';
+      hideOverlay(); renderAboutAdmin(); toast('تمت الإضافة — لا تنس النشر');
+    }catch(e){ hideOverlay(); toast('فشل: '+e.message); }
+  };
+}
+
+/* ---- Achievements ---- */
+async function renderAchAdmin(){
+  const list = document.getElementById('achList'); list.innerHTML='';
+  for(const a of DATA.achievements){
+    const card = await buildMediaThumb(a);
+    card.classList.add('admin-card');
+    const body = document.createElement('div'); body.className='body';
+    body.innerHTML = `
+      <label class="inline-edit-label">العنوان</label>
+      <input type="text" class="inline-edit ach-title" value="${escapeHTML(a.title||'')}" data-testid="ach-title-edit"/>
+      <label class="inline-edit-label">الوصف</label>
+      <textarea class="inline-edit ach-desc" rows="2" data-testid="ach-desc-edit">${escapeHTML(a.desc||'')}</textarea>
+      <div class="card-status">${a.src?'<span class="badge-pub">منشور</span>':'<span class="badge-local">محلي — اضغط نشر</span>'}</div>
+    `;
+    card.appendChild(body);
+    const actions = document.createElement('div'); actions.className='actions';
+    actions.innerHTML = `
+      <button class="btn btn-sm btn-primary" data-act="save" data-testid="ach-save">حفظ التعديلات</button>
+      <button class="btn btn-sm btn-danger" data-act="del" data-testid="ach-del">حذف</button>`;
+    const ti = body.querySelector('.ach-title');
+    const td = body.querySelector('.ach-desc');
+    actions.querySelector('[data-act="save"]').onclick = ()=>{
+      a.title = ti.value;
+      a.desc = td.value;
+      saveStore(DATA);
+      toast('تم الحفظ');
+    };
+    actions.querySelector('[data-act="del"]').onclick = async ()=>{
+      if(!confirm('هل تريد حذف هذا الإنجاز نهائيا؟')) return;
+      if(a.src) addPendingDelete(a.src);
+      await idbDelete(a.id);
+      DATA.achievements = DATA.achievements.filter(x=>x.id!==a.id);
+      saveStore(DATA); renderAchAdmin(); toast('تم الحذف');
+    };
+    card.appendChild(actions);
+    list.appendChild(card);
+  }
+  document.getElementById('achAdd').onclick = async ()=>{
+    const files = document.getElementById('achFile').files;
+    const title = document.getElementById('achTitle').value.trim();
+    const desc  = document.getElementById('achDesc').value.trim();
+    if(!files.length){ toast('اختر ملف'); return; }
+    showOverlay('جاري معالجة الملفات...');
+    try{
+      let i=0;
+      for(const f of files){
+        i++;
+        document.getElementById('busyMsg').textContent = `معالجة ${i}/${files.length}: ${f.name}`;
+        const id = uid();
+        await idbPut(id, f);
+        DATA.achievements.push({id, type:f.type.startsWith('video')?'video':'image', title, desc, ext:fileExt(f)});
+      }
+      saveStore(DATA);
+      document.getElementById('achFile').value='';
+      document.getElementById('achTitle').value='';
+      document.getElementById('achDesc').value='';
+      hideOverlay(); renderAchAdmin(); toast('تمت الإضافة — لا تنس النشر');
+    }catch(e){ hideOverlay(); toast('فشل: '+e.message); }
+  };
+}
+
+/* ---- Activities ---- */
+function renderActAdmin(){
+  const list = document.getElementById('actList'); list.innerHTML='';
+  DATA.activities.forEach(a=>{
+    const card = document.createElement('div'); card.className='activity-card upcoming admin-card';
+    const startVal = a.startISO ? new Date(a.startISO).toISOString().slice(0,16) : '';
+    const endVal   = a.endISO   ? new Date(a.endISO).toISOString().slice(0,16)   : '';
+    card.innerHTML = `
+      <label class="inline-edit-label">عنوان النشاط</label>
+      <input type="text" class="inline-edit act-title" value="${escapeHTML(a.title||'')}"/>
+      <label class="inline-edit-label">الوصف</label>
+      <textarea class="inline-edit act-desc" rows="2">${escapeHTML(a.desc||'')}</textarea>
+      <div class="row" style="gap:8px">
+        <div class="field" style="margin:0"><label class="inline-edit-label">البداية</label>
+          <input type="datetime-local" class="inline-edit act-start" value="${startVal}"/></div>
+        <div class="field" style="margin:0"><label class="inline-edit-label">النهاية (اختياري)</label>
+          <input type="datetime-local" class="inline-edit act-end" value="${endVal}"/></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" data-act="save" data-testid="act-save">حفظ التعديلات</button>
+        <button class="btn btn-sm btn-danger" data-act="del" data-testid="act-del">حذف النشاط</button>
+      </div>`;
+    card.querySelector('[data-act="save"]').onclick = ()=>{
+      a.title = card.querySelector('.act-title').value.trim();
+      a.desc  = card.querySelector('.act-desc').value.trim();
+      const s = card.querySelector('.act-start').value;
+      const e = card.querySelector('.act-end').value;
+      if(s) a.startISO = new Date(s).toISOString();
+      a.endISO = e ? new Date(e).toISOString() : '';
+      saveStore(DATA); renderActAdmin(); toast('تم الحفظ');
+    };
+    card.querySelector('[data-act="del"]').onclick = ()=>{
+      if(!confirm('هل تريد حذف هذا النشاط نهائيا؟')) return;
+      DATA.activities = DATA.activities.filter(x=>x.id!==a.id);
+      saveStore(DATA); renderActAdmin(); toast('تم حذف النشاط');
+    };
+    list.appendChild(card);
+  });
+  document.getElementById('actAdd').onclick = ()=>{
+    const title = document.getElementById('actTitle').value.trim();
+    const desc  = document.getElementById('actDesc').value.trim();
+    const start = document.getElementById('actStart').value;
+    const end   = document.getElementById('actEnd').value;
+    if(!title || !start){ toast('املأ العنوان وتاريخ البداية'); return; }
+    DATA.activities.push({id:uid(), title, desc, startISO:new Date(start).toISOString(), endISO:end?new Date(end).toISOString():''});
+    saveStore(DATA);
+    ['actTitle','actDesc','actStart','actEnd'].forEach(id=>document.getElementById(id).value='');
+    renderActAdmin(); toast('تمت إضافة النشاط');
+  };
+}
+
+/* ---- Halaqat ---- */
+function renderHalaqatAdmin(){
+  const list = document.getElementById('halaqaList');
+  list.innerHTML = `<div class="table-wrap"><table class="tbl">
+    <thead><tr><th>الحلقة</th><th>المرحلة</th><th>عدد الطلاب</th><th></th></tr></thead><tbody>
+    ${DATA.halaqat.map(h=>`<tr><td>${escapeHTML(h.name)}</td><td>${escapeHTML(h.level)}</td>
+      <td>${DATA.students.filter(s=>s.halaqaId===h.id).length}</td>
+      <td>
+        <button class="btn btn-sm btn-ghost" data-act="edit" data-id="${h.id}">تعديل</button>
+        <button class="btn btn-sm btn-danger" data-act="del" data-id="${h.id}">حذف</button>
+      </td></tr>`).join('')}
+    ${!DATA.halaqat.length?'<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد حلقات بعد.</td></tr>':''}
+    </tbody></table></div>`;
+  list.querySelectorAll('button[data-act="del"]').forEach(b=>{
+    b.onclick = ()=>{
+      if(!confirm('سيتم حذف الحلقة وكل طلابها. متأكد؟')) return;
+      DATA.halaqat = DATA.halaqat.filter(x=>x.id!==b.dataset.id);
+      DATA.students = DATA.students.filter(s=>s.halaqaId!==b.dataset.id);
+      saveStore(DATA); renderHalaqatAdmin(); renderStudentsAdmin(); toast('تم الحذف');
+    };
+  });
+  list.querySelectorAll('button[data-act="edit"]').forEach(b=>{
+    b.onclick = ()=>{
+      const h = DATA.halaqat.find(x=>x.id===b.dataset.id); if(!h) return;
+      const n = prompt('اسم الحلقة:', h.name); if(n===null||!n.trim()) return;
+      const lv = prompt('المرحلة (ابتدائي/متوسط/ثانوي):', h.level); if(lv===null) return;
+      h.name = n.trim(); if(['ابتدائي','متوسط','ثانوي'].includes(lv.trim())) h.level = lv.trim();
+      saveStore(DATA); renderHalaqatAdmin(); renderStudentsAdmin(); toast('تم');
+    };
+  });
+  document.getElementById('halaqaAdd').onclick = ()=>{
+    const name = document.getElementById('halaqaName').value.trim();
+    const level = document.getElementById('halaqaLevel').value;
+    if(!name){ toast('أدخل اسم الحلقة'); return; }
+    DATA.halaqat.push({id:uid(), name, level});
+    saveStore(DATA);
+    document.getElementById('halaqaName').value='';
+    renderHalaqatAdmin(); renderStudentsAdmin(); toast('تمت إضافة الحلقة');
+  };
+}
+
+/* ---- Students ---- */
+function renderStudentsAdmin(){
+  const sel = document.getElementById('stuHalaqa');
+  sel.innerHTML = DATA.halaqat.length
+    ? '<option value="">— اختر الحلقة —</option>' + DATA.halaqat.map(h=>`<option value="${h.id}">${escapeHTML(h.name)} — ${escapeHTML(h.level)}</option>`).join('')
+    : '<option value="">— أضف حلقة أولا من تبويب الحلقات —</option>';
+
+  const list = document.getElementById('stuList');
+  list.innerHTML = `<div class="table-wrap"><table class="tbl">
+    <thead><tr><th>الرقم</th><th>الاسم</th><th>الحلقة</th><th>المرحلة</th><th></th></tr></thead><tbody>
+    ${DATA.students.map(s=>{
+      const h = DATA.halaqat.find(x=>x.id===s.halaqaId);
+      return `<tr><td>${escapeHTML(s.serial)}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(h?.name||'-')}</td><td>${escapeHTML(s.level)}</td>
+        <td>
+          <button class="btn btn-sm btn-ghost" data-act="edit" data-id="${s.id}">تعديل</button>
+          <button class="btn btn-sm btn-danger" data-act="del" data-id="${s.id}">حذف</button>
+        </td></tr>`;
+    }).join('')}
+    ${!DATA.students.length?'<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا يوجد طلاب بعد.</td></tr>':''}
+    </tbody></table></div>`;
+  list.querySelectorAll('button[data-act="del"]').forEach(b=>{
+    b.onclick = ()=>{
+      if(!confirm('حذف الطالب؟')) return;
+      DATA.students = DATA.students.filter(x=>x.id!==b.dataset.id);
+      saveStore(DATA); renderStudentsAdmin(); toast('تم الحذف');
+    };
+  });
+  list.querySelectorAll('button[data-act="edit"]').forEach(b=>{
+    b.onclick = ()=>{
+      const s = DATA.students.find(x=>x.id===b.dataset.id); if(!s) return;
+      const n = prompt('اسم الطالب:', s.name); if(n===null||!n.trim()) return;
+      const sr = prompt('الرقم التسلسلي:', s.serial); if(sr===null||!sr.trim()) return;
+      const lv = prompt('المرحلة (ابتدائي/متوسط/ثانوي):', s.level); if(lv===null) return;
+      s.name = n.trim(); s.serial = sr.trim();
+      if(['ابتدائي','متوسط','ثانوي'].includes(lv.trim())) s.level = lv.trim();
+      saveStore(DATA); renderStudentsAdmin(); toast('تم');
+    };
+  });
+  document.getElementById('stuAdd').onclick = ()=>{
+    const name = document.getElementById('stuName').value.trim();
+    const serial = document.getElementById('stuSerial').value.trim();
+    const halaqaId = document.getElementById('stuHalaqa').value;
+    const level = document.getElementById('stuLevel').value;
+    if(!DATA.halaqat.length){ toast('أضف حلقة أولا من تبويب الحلقات'); return; }
+    if(!name){ toast('أدخل اسم الطالب'); return; }
+    if(!serial){ toast('أدخل الرقم التسلسلي'); return; }
+    if(!halaqaId){ toast('اختر الحلقة'); return; }
+    if(DATA.students.some(s=>s.serial===serial)){ toast('الرقم التسلسلي مستخدم بالفعل'); return; }
+    DATA.students.push({id:uid(), name, serial, halaqaId, level});
+    saveStore(DATA);
+    document.getElementById('stuName').value='';
+    document.getElementById('stuSerial').value='';
+    renderStudentsAdmin(); toast('تمت إضافة الطالب');
+  };
+}
+
+/* ---- Texts ---- */
+function renderTextsAdmin(){
+  const wrap = document.getElementById('textsForm'); wrap.innerHTML='';
+  Object.keys(DATA.texts).forEach(k=>{
+    const f = document.createElement('div'); f.className='field';
+    const isLong = (DATA.texts[k]||'').length>80;
+    f.innerHTML = `<label>${k}</label>${isLong
+      ?`<textarea data-key="${k}" rows="3">${escapeHTML(DATA.texts[k])}</textarea>`
+      :`<input type="text" data-key="${k}" value="${escapeHTML(DATA.texts[k])}"/>`}`;
+    wrap.appendChild(f);
+  });
+  document.getElementById('textsSave').onclick = ()=>{
+    wrap.querySelectorAll('[data-key]').forEach(el=>{ DATA.texts[el.dataset.key] = el.value; });
+    saveStore(DATA); applyTexts(); toast('تم حفظ النصوص');
+  };
+}
+
+/* ---- Data export/import ---- */
+function bindData(){
+  document.getElementById('exportBtn').onclick = ()=>{
+    const blob = new Blob([JSON.stringify(DATA, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'site.json'; a.click();
+  };
+  document.getElementById('importFile').onchange = async (e)=>{
+    const f = e.target.files[0]; if(!f) return;
+    try{
+      const txt = await f.text(); const obj = JSON.parse(txt);
+      DATA = Object.assign(structuredClone(DEFAULT_DATA), obj);
+      saveStore(DATA); toast('تم الاستيراد'); location.reload();
+    }catch(err){ toast('ملف غير صالح'); }
+  };
+  document.getElementById('resetBtn').onclick = async ()=>{
+    if(!confirm('سيتم مسح كل التعديلات والوسائط. متأكد؟')) return;
+    localStorage.removeItem(STORE_KEY);
+    localStorage.removeItem('alfwzan_admin_device');
+    localStorage.removeItem(PENDING_KEY);
+    try{ indexedDB.deleteDatabase(IDB_NAME) }catch(e){}
     location.reload();
-  });
+  };
+}
 
-  // ====== فتح اللوحة ======
-  async function enterDashboard() {
-    loginSection.hidden = true;
-    dashboard.hidden = false;
-    DATA = await window.AlFawzan.loadData();
-    bindInputs();
-    renderAboutImages();
-    renderAchievementsList();
-    renderActivityList('upcoming');
-    renderActivityList('current');
-    setupTabs();
-    setupActivityModal();
-    setupGitModal();
-    setupImageInputs();
-  }
+/* ---- Publish to GitHub ---- */
+function bindPublish(){
+  const cfg = getGh() || {};
+  document.getElementById('ghUser').value = cfg.user || '';
+  document.getElementById('ghRepo').value = cfg.repo || '';
+  document.getElementById('ghBranch').value = cfg.branch || 'main';
+  document.getElementById('ghPat').value = cfg.pat || '';
 
-  // ====== Tabs ======
-  function setupTabs() {
-    document.querySelectorAll('.tab').forEach(t => {
-      t.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'));
-        t.classList.add('active');
-        const panel = document.querySelector(`.tab-panel[data-panel="${t.getAttribute('data-tab')}"]`);
-        if (panel) panel.classList.add('active');
-      });
-    });
-  }
+  // open / close modal
+  document.querySelectorAll('[data-open="ghSettings"]').forEach(b=> b.onclick = ()=> document.getElementById('ghModal').classList.add('open'));
+  document.getElementById('ghClose').onclick = ()=> document.getElementById('ghModal').classList.remove('open');
+  document.getElementById('ghClear').onclick = ()=>{
+    ['ghUser','ghRepo','ghBranch','ghPat'].forEach(id=>document.getElementById(id).value = id==='ghBranch'?'main':'');
+    clearGh(); toast('تم المسح');
+  };
+  document.getElementById('ghSave').onclick = ()=>{
+    const c = {
+      user: document.getElementById('ghUser').value.trim(),
+      repo: document.getElementById('ghRepo').value.trim(),
+      branch: document.getElementById('ghBranch').value.trim() || 'main',
+      pat: document.getElementById('ghPat').value.trim()
+    };
+    if(!c.user || !c.repo || !c.pat){ toast('أكمل البيانات'); return; }
+    setGh(c); toast('تم حفظ الإعدادات');
+    document.getElementById('ghModal').classList.remove('open');
+  };
 
-  // ====== ربط حقول الإدخال ======
-  function bindInputs() {
-    document.querySelectorAll('[data-bind]').forEach(input => {
-      const path = input.getAttribute('data-bind');
-      const val = window.AlFawzan.deepGet(DATA, path);
-      if (val !== undefined) input.value = val;
-      input.addEventListener('input', () => {
-        window.AlFawzan.deepSet(DATA, path, input.value);
-        saveDraft();
-      });
-    });
-  }
-
-  function saveDraft() {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(DATA));
-  }
-
-  // ====== صور لمحة عنا ======
-  function renderAboutImages() {
-    const list = document.getElementById('adminAboutList');
-    const imgs = (DATA.about && DATA.about.images) || [];
-    DATA.about = DATA.about || {};
-    DATA.about.images = imgs;
-    if (imgs.length === 0) {
-      list.innerHTML = '<p class="muted small">لم تُضَف صور بعد. اضغط "إضافة صورة" أعلاه.</p>';
+  document.getElementById('publishBtn').onclick = async ()=>{
+    const c = getGh();
+    if(!c || !c.user || !c.repo || !c.pat){
+      toast('افتح إعدادات النشر أولا');
+      document.getElementById('ghModal').classList.add('open');
       return;
     }
-    list.innerHTML = '';
-    imgs.forEach((img, idx) => {
-      const item = document.createElement('div');
-      item.className = 'admin-item';
-      item.innerHTML = `
-        <div class="thumb"><img src="${img.src}" alt="" /></div>
-        <div class="body">
-          <input type="text" placeholder="وصف الصورة (يُعرض للزائر)" value="${(img.caption || '').replace(/"/g, '&quot;')}" data-testid="about-img-caption" />
-        </div>
-        <button class="btn btn-danger btn-sm" data-testid="btn-remove-about-img">حذف</button>
-      `;
-      const cap = item.querySelector('input');
-      cap.addEventListener('input', () => { img.caption = cap.value; saveDraft(); });
-      item.querySelector('button').addEventListener('click', () => {
-        if (confirm('حذف الصورة؟')) {
-          DATA.about.images.splice(idx, 1);
-          saveDraft();
-          renderAboutImages();
-        }
-      });
-      list.appendChild(item);
-    });
-  }
-
-  // ====== قائمة الإنجازات ======
-  function renderAchievementsList() {
-    const list = document.getElementById('adminAchList');
-    DATA.achievements = DATA.achievements || [];
-    if (DATA.achievements.length === 0) {
-      list.innerHTML = '<p class="muted small">لم تُضَف إنجازات بعد. اضغط "إضافة صورة" أعلاه.</p>';
-      return;
+    showOverlay('بدء النشر...');
+    try{
+      await publishToGitHub(msg=>{ document.getElementById('busyMsg').textContent = msg; });
+      hideOverlay();
+      toast('تم النشر بنجاح ✔');
+      renderAboutAdmin(); renderAchAdmin();
+    }catch(e){
+      hideOverlay();
+      alert('فشل النشر:\n'+e.message+'\n\nتأكد من اسم المستخدم والمستودع وصلاحيات التوكن (Contents: Read & Write).');
     }
-    list.innerHTML = '';
-    DATA.achievements.forEach((it, idx) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'admin-item';
-      wrap.innerHTML = `
-        <div class="thumb"><img src="${it.src}" alt="" /></div>
-        <div class="body">
-          <input type="text" placeholder="عنوان الإنجاز / اسم الطالب" value="${(it.title || '').replace(/"/g, '&quot;')}" data-testid="ach-title" />
-          <textarea rows="2" placeholder="وصف الإنجاز / تفاصيل" data-testid="ach-desc">${it.description || ''}</textarea>
-          <select data-testid="ach-cat">
-            <option value="honors" ${it.category === 'honors' ? 'selected' : ''}>تكريم</option>
-            <option value="certificates" ${it.category === 'certificates' ? 'selected' : ''}>شهادة</option>
-            <option value="trips" ${it.category === 'trips' ? 'selected' : ''}>رحلة</option>
-            <option value="competitions" ${it.category === 'competitions' ? 'selected' : ''}>مسابقة</option>
-          </select>
-        </div>
-        <button class="btn btn-danger btn-sm" data-testid="btn-remove-ach">حذف</button>
-      `;
-      const [titleI, descI, catI] = wrap.querySelectorAll('input, textarea, select');
-      titleI.addEventListener('input', () => { it.title = titleI.value; saveDraft(); });
-      descI.addEventListener('input', () => { it.description = descI.value; saveDraft(); });
-      catI.addEventListener('change', () => { it.category = catI.value; saveDraft(); });
-      wrap.querySelector('button').addEventListener('click', () => {
-        if (confirm('حذف هذه الصورة؟')) {
-          DATA.achievements.splice(idx, 1);
-          saveDraft();
-          renderAchievementsList();
-        }
-      });
-      list.appendChild(wrap);
-    });
-  }
+  };
 
-  // ====== الأنشطة ======
-  function renderActivityList(type) {
-    const list = document.getElementById(type === 'upcoming' ? 'adminUpcomingList' : 'adminCurrentList');
-    DATA.activities = DATA.activities || { upcoming: [], current: [] };
-    DATA.activities[type] = DATA.activities[type] || [];
-    const arr = DATA.activities[type];
-    if (arr.length === 0) {
-      list.innerHTML = `<p class="muted small">لا توجد ${type === 'upcoming' ? 'أنشطة قادمة' : 'أنشطة حالية'}.</p>`;
-      return;
-    }
-    list.innerHTML = '';
-    arr.forEach((it, idx) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'admin-item no-thumb';
-      wrap.innerHTML = `
-        <div class="body">
-          <strong>${escapeHtml(it.title || '(بدون عنوان)')}</strong>
-          ${it.datetime ? `<span class="muted small">🗓️ ${formatDate(it.datetime)}</span>` : ''}
-          ${it.location ? `<span class="muted small">📍 ${escapeHtml(it.location)}</span>` : ''}
-          ${it.description ? `<span class="muted small">${escapeHtml(it.description)}</span>` : ''}
-        </div>
-        <div class="row" style="flex:0 0 auto">
-          <button class="btn btn-ghost" data-testid="btn-edit-${type}">تعديل</button>
-          <button class="btn btn-danger" data-testid="btn-remove-${type}">حذف</button>
-        </div>
-      `;
-      const [editBtn, delBtn] = wrap.querySelectorAll('button');
-      editBtn.addEventListener('click', () => openActivityModal(type, it.id));
-      delBtn.addEventListener('click', () => {
-        if (confirm('حذف النشاط؟')) {
-          DATA.activities[type].splice(idx, 1);
-          saveDraft();
-          renderActivityList(type);
-        }
-      });
-      list.appendChild(wrap);
-    });
-  }
-
-  document.getElementById('btnAddUpcoming').addEventListener('click', () => openActivityModal('upcoming'));
-  document.getElementById('btnAddCurrent').addEventListener('click', () => openActivityModal('current'));
-
-  function setupActivityModal() {
-    const modal = document.getElementById('activityModal');
-    const close = document.getElementById('activityModalClose');
-    const cancel = document.getElementById('actCancel');
-    const save = document.getElementById('actSave');
-
-    [close, cancel].forEach(b => b.addEventListener('click', () => { modal.hidden = true; }));
-    save.addEventListener('click', () => {
-      const title = document.getElementById('actTitle').value.trim();
-      const desc = document.getElementById('actDesc').value.trim();
-      const loc = document.getElementById('actLocation').value.trim();
-      const dt = document.getElementById('actDate').value;
-      if (!title) { alert('الرجاء إدخال عنوان النشاط'); return; }
-      const obj = {
-        id: activityCtx.id || window.AlFawzan.uid(),
-        title, description: desc, location: loc
-      };
-      if (activityCtx.type === 'upcoming') {
-        obj.datetime = dt ? new Date(dt).toISOString() : null;
-      }
-      const arr = DATA.activities[activityCtx.type];
-      const existingIdx = arr.findIndex(x => x.id === obj.id);
-      if (existingIdx >= 0) arr[existingIdx] = obj;
-      else arr.push(obj);
-      saveDraft();
-      renderActivityList(activityCtx.type);
-      modal.hidden = true;
-    });
-  }
-
-  function openActivityModal(type, id) {
-    activityCtx = { type, id: id || null };
-    const modal = document.getElementById('activityModal');
-    const title = document.getElementById('activityModalTitle');
-    title.textContent = (id ? 'تعديل' : 'إضافة') + ' ' + (type === 'upcoming' ? 'نشاط قادم' : 'نشاط حالي');
-    const tEl = document.getElementById('actTitle');
-    const dEl = document.getElementById('actDesc');
-    const lEl = document.getElementById('actLocation');
-    const dateWrap = document.getElementById('actDateWrap');
-    const dtEl = document.getElementById('actDate');
-    dateWrap.style.display = type === 'upcoming' ? 'block' : 'none';
-
-    if (id) {
-      const it = (DATA.activities[type] || []).find(x => x.id === id);
-      if (it) {
-        tEl.value = it.title || '';
-        dEl.value = it.description || '';
-        lEl.value = it.location || '';
-        if (it.datetime) {
-          // ISO -> local datetime-local
-          const d = new Date(it.datetime);
-          const tz = d.getTimezoneOffset() * 60000;
-          dtEl.value = new Date(d - tz).toISOString().slice(0, 16);
-        } else dtEl.value = '';
-      }
-    } else {
-      tEl.value = ''; dEl.value = ''; lEl.value = ''; dtEl.value = '';
-    }
-    modal.hidden = false;
-  }
-
-  // ====== رفع الصور (Base64) ======
-  function setupImageInputs() {
-    document.getElementById('aboutImageInput').addEventListener('change', async (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const dataUrl = await fileToCompressedDataUrl(f);
-      DATA.about.images = DATA.about.images || [];
-      DATA.about.images.push({ src: dataUrl, caption: '' });
-      saveDraft();
-      renderAboutImages();
-      e.target.value = '';
-    });
-    document.getElementById('achievementImageInput').addEventListener('change', async (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const dataUrl = await fileToCompressedDataUrl(f);
-      DATA.achievements = DATA.achievements || [];
-      DATA.achievements.push({
-        id: window.AlFawzan.uid(),
-        src: dataUrl,
-        title: '',
-        description: '',
-        category: 'honors'
-      });
-      saveDraft();
-      renderAchievementsList();
-      e.target.value = '';
-    });
-  }
-
-  function fileToCompressedDataUrl(file, maxW = 1400, quality = 0.82) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          let w = img.width, h = img.height;
-          if (w > maxW) { h = h * (maxW / w); w = maxW; }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.onerror = reject;
-        img.src = reader.result;
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  // ====== GitHub Settings Modal ======
-  function setupGitModal() {
-    const modal = document.getElementById('gitModal');
-    const open = document.getElementById('btnGitSettings');
-    const close = document.getElementById('gitModalClose');
-    const save = document.getElementById('gitSave');
-    const clear = document.getElementById('gitClear');
-    const owner = document.getElementById('gitOwner');
-    const repo = document.getElementById('gitRepo');
-    const branch = document.getElementById('gitBranch');
-    const token = document.getElementById('gitToken');
-
-    function loadGitSettings() {
-      try {
-        const s = JSON.parse(localStorage.getItem(GIT_KEY) || '{}');
-        owner.value = s.owner || '';
-        repo.value = s.repo || '';
-        branch.value = s.branch || 'main';
-        token.value = s.token || '';
-      } catch (_) {}
-    }
-
-    open.addEventListener('click', () => { loadGitSettings(); modal.hidden = false; });
-    close.addEventListener('click', () => { modal.hidden = true; });
-    save.addEventListener('click', () => {
-      const settings = {
-        owner: owner.value.trim(),
-        repo: repo.value.trim(),
-        branch: branch.value.trim() || 'main',
-        token: token.value.trim()
-      };
-      localStorage.setItem(GIT_KEY, JSON.stringify(settings));
-      modal.hidden = true;
-      showStatus('success', 'تم حفظ إعدادات GitHub محلياً.');
-    });
-    clear.addEventListener('click', () => {
-      localStorage.removeItem(GIT_KEY);
-      owner.value = ''; repo.value = ''; branch.value = 'main'; token.value = '';
-      showStatus('info', 'تم مسح إعدادات GitHub من جهازك.');
-    });
-  }
-
-  // ====== Publish to GitHub ======
-  document.getElementById('btnPublish').addEventListener('click', publish);
-
-  async function publish() {
-    const settings = JSON.parse(localStorage.getItem(GIT_KEY) || '{}');
-    if (!settings.owner || !settings.repo || !settings.token) {
-      showStatus('error', 'يجب أولاً ضبط إعدادات GitHub (المستخدم، المستودع، التوكن).');
-      document.getElementById('btnGitSettings').click();
-      return;
-    }
-    showStatus('info', 'جارٍ الرفع إلى GitHub...');
-    try {
-      const path = 'data/data.json';
-      const apiBase = `https://api.github.com/repos/${settings.owner}/${settings.repo}/contents/${path}`;
-      const branch = settings.branch || 'main';
-
-      // 1) جلب SHA الحالي إن وُجد
-      let sha = null;
-      const getRes = await fetch(apiBase + `?ref=${encodeURIComponent(branch)}`, {
-        headers: { Authorization: `Bearer ${settings.token}`, Accept: 'application/vnd.github+json' }
-      });
-      if (getRes.ok) {
-        const cur = await getRes.json();
-        sha = cur.sha;
-      } else if (getRes.status !== 404) {
-        const err = await getRes.json().catch(() => ({}));
-        throw new Error('فشل قراءة الملف الحالي: ' + (err.message || getRes.status));
-      }
-
-      // 2) رفع المحتوى الجديد
-      const json = JSON.stringify(DATA, null, 2);
-      const contentB64 = b64EncodeUnicode(json);
-      const body = {
-        message: 'تحديث محتوى الموقع من لوحة المشرف',
-        content: contentB64,
-        branch
-      };
-      if (sha) body.sha = sha;
-
-      const putRes = await fetch(apiBase, {
-        method: 'PUT',
-        headers: {
-          Authorization: `Bearer ${settings.token}`,
-          Accept: 'application/vnd.github+json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(body)
-      });
-
-      if (!putRes.ok) {
-        const err = await putRes.json().catch(() => ({}));
-        throw new Error('فشل النشر: ' + (err.message || putRes.status));
-      }
-
-      // مسح الـ draft المحلي بعد النشر الناجح
-      localStorage.removeItem(DRAFT_KEY);
-      showStatus('success', 'تم النشر بنجاح. قد تحتاج دقيقة أو دقيقتين لظهور التغييرات على GitHub Pages.');
-    } catch (e) {
-      showStatus('error', e.message || 'حدث خطأ أثناء النشر.');
-    }
-  }
-
-  function b64EncodeUnicode(str) {
-    return btoa(unescape(encodeURIComponent(str)));
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-  }
-
-  function formatDate(iso) {
-    try {
-      const d = new Date(iso);
-      return d.toLocaleString('ar-EG', {
-        year: 'numeric', month: 'long', day: 'numeric',
-        hour: '2-digit', minute: '2-digit'
-      });
-    } catch (_) { return iso; }
-  }
-
-  // ====== بدء ======
-  if (isLogged()) {
-    enterDashboard();
-  }
-})();
+  document.getElementById('pullBtn').onclick = async ()=>{
+    showOverlay('جلب آخر بيانات منشورة...');
+    try{
+      const r = await fetch('data/site.json?ts='+Date.now(),{cache:'no-store'});
+      if(!r.ok) throw new Error('لا يوجد site.json منشور');
+      const obj = await r.json();
+      DATA = Object.assign(structuredClone(DEFAULT_DATA), obj);
+      saveStore(DATA);
+      hideOverlay(); toast('تم الجلب'); location.reload();
+    }catch(e){ hideOverlay(); alert('فشل: '+e.message); }
+  };
+}
