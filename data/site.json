@@ -75,11 +75,6 @@
   ],
   "halaqat": [
     {
-      "id": "eiy3bc4yijjc",
-      "name": "البخاري",
-      "level": "ابتدائي"
-    },
-    {
       "id": "4ibchw23qdy4",
       "name": "الإمام النسائي",
       "level": "ابتدائي"
@@ -127,6 +122,16 @@
     {
       "id": "msxr2sfzrumn",
       "name": "الإمام ابن تيمية",
+      "level": "ثانوي"
+    },
+    {
+      "id": "8pddwnjptj2q",
+      "name": "حلقة الاتقان",
+      "level": "ثانوي"
+    },
+    {
+      "id": "5wr5qysrtp30",
+      "name": "حلقة الرائدة",
       "level": "ثانوي"
     }
   ],
