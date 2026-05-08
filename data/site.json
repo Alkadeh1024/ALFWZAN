@@ -78,16 +78,58 @@
       "id": "eiy3bc4yijjc",
       "name": "البخاري",
       "level": "ابتدائي"
-    }
-  ],
-  "students": [
+    },
     {
-      "id": "ogn2ue9nj7rc",
-      "name": "ناصر منصور",
-      "serial": "2001",
-      "halaqaId": "eiy3bc4yijjc",
+      "id": "4ibchw23qdy4",
+      "name": "الإمام النسائي",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "8nq1wicnqjcr",
+      "name": "الإمام ابن القيم",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "45gauxu3qmqu",
+      "name": "الإمام ابو داوود",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "xmjjtlzrqq95",
+      "name": "الإمام الترمذي",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "hdthg061quba",
+      "name": "الإمام الشعبي",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "yim1nci2qxj5",
+      "name": "الإمام البخاري",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "l6udfs38r3r9",
+      "name": "الإمام الشافعي",
+      "level": "متوسط"
+    },
+    {
+      "id": "3qgatplgrbex",
+      "name": "الإمام علي ابن المديني",
+      "level": "متوسط"
+    },
+    {
+      "id": "6qcjzd7xrojt",
+      "name": "الإمام أحمد بن حنبل",
+      "level": "متوسط"
+    },
+    {
+      "id": "msxr2sfzrumn",
+      "name": "الإمام ابن تيمية",
       "level": "ثانوي"
     }
   ],
+  "students": [],
   "attendance": {}
 }
