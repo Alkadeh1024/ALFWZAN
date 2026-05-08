@@ -4,12 +4,12 @@
     "hero.title.en": "Alfwzan Center for Memorizing the Holy Quran",
     "hero.lead": "بيت يجمع القلوب على كتاب الله، يرعى الناشئة بالتلاوة والحفظ والتجويد، ويغرس فيهم محبة القرآن وأخلاقه.",
     "hero.lead.en": "A home that gathers hearts upon the Book of Allah, nurturing youth in recitation, memorization and tajwid.",
-    "stats.students": "+250",
-    "stats.teachers": "+15",
-    "stats.years": "+12",
+    "stats.students": "+320",
+    "stats.teachers": "+16",
+    "stats.years": "+20",
     "about.title": "لمحة عنّا",
     "about.title.en": "About us",
-    "about.paragraph1": "انطلق مركز الفوزان لتحفيظ القرآن الكريم برسالة سامية: تنشئة جيل قرآني يحمل الكتاب في صدره وعلى لسانه، ويعمل به في حياته. نقدّم برامج متدرّجة في الحفظ والتجويد لمختلف الأعمار، يشرف عليها نخبة من المعلمين المتخصصين.",
+    "about.paragraph1": "انطلقت مدرسة الفوزان لتحفيظ القرآن الكريم برسالة سامية: تنشئة جيل قرآني يحمل الكتاب في صدره وعلى لسانه، ويعمل به في حياته. نقدّم برامج متدرّجة في الحفظ والتجويد لمختلف الأعمار، يشرف عليها نخبة من المعلمين المتخصصين.",
     "about.paragraph1.en": "Alfwzan Center was founded with a noble mission: raising a Quranic generation that carries the Book in their hearts and tongues, and lives by it. We offer graduated programs in memorization and tajwid for all ages, supervised by a select group of specialized teachers.",
     "about.paragraph2": "نهتم ببناء شخصية الطالب القرآنية من خلال مسابقات، برامج، ولقاءات تربوية تثري الجانب الإيماني والأخلاقي، إلى جانب التركيز على الإتقان والمراجعة المستمرة.",
     "about.paragraph2.en": "We build the Quranic character of our students through competitions, trips and educational meetings that enrich the faith and moral aspects, alongside focus on mastery and continuous review.",
@@ -23,7 +23,7 @@
     "about.feature4.en": "Annual trips and events",
     "register.title": "سجّل في حلقات الفوزان",
     "register.title.en": "Register in Alfwzan Halaqat",
-    "register.text": "يسرّنا انضمامك إلى أسرة المركز. اضغط على الزر التالي لفتح نموذج التسجيل وملء بياناتك.",
+    "register.text": "يسرّنا انضمامك إلى أسرة المدرسة. اضغط على الزر التالي لفتح نموذج التسجيل وملء بياناتك.",
     "register.text.en": "We welcome you to the family of the center. Click the button below to open the registration form.",
     "register.url": "#",
     "achievements.title": "إنجازاتنا وتكريماتنا",
@@ -73,7 +73,21 @@
       "endISO": "2026-06-12T15:30:00.000Z"
     }
   ],
-  "halaqat": [],
-  "students": [],
+  "halaqat": [
+    {
+      "id": "eiy3bc4yijjc",
+      "name": "البخاري",
+      "level": "ابتدائي"
+    }
+  ],
+  "students": [
+    {
+      "id": "ogn2ue9nj7rc",
+      "name": "ناصر منصور",
+      "serial": "2001",
+      "halaqaId": "eiy3bc4yijjc",
+      "level": "ثانوي"
+    }
+  ],
   "attendance": {}
 }
