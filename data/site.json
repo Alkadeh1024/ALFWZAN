@@ -500,6 +500,20 @@
       "serial": "55",
       "halaqaId": "utxf2s0mb6zg",
       "level": "متوسط"
+    },
+    {
+      "id": "axz4yv1s0jvm",
+      "name": "انس القاضي",
+      "serial": "56",
+      "halaqaId": "utxf2s0mb6zg",
+      "level": "متوسط"
+    },
+    {
+      "id": "yg8xg6me0swq",
+      "name": "مساعد قاسم الصهولي",
+      "serial": "57",
+      "halaqaId": "utxf2s0mb6zg",
+      "level": "متوسط"
     }
   ],
   "attendance": {}
