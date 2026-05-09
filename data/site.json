@@ -290,13 +290,6 @@
       "level": "ثانوي"
     },
     {
-      "id": "dti8u8oiezyl",
-      "name": "عبد الصبور",
-      "serial": "25",
-      "halaqaId": "emiswhzia59o",
-      "level": "ثانوي"
-    },
-    {
       "id": "n3mfgffgfbol",
       "name": "خالد وليد البعداني",
       "serial": "26",
@@ -1176,6 +1169,335 @@
       "name": "اكرم بشير",
       "serial": "151",
       "halaqaId": "fomiae7gdjzg",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "ne127mh7fopv",
+      "name": "احمد جميل احمد",
+      "serial": "152",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "x2k8a80vgu5v",
+      "name": "عمار ياسر إبراهيم",
+      "serial": "153",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "oeu3auuvh2o3",
+      "name": "خالد محمود",
+      "serial": "154",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "fenl32xsi2ki",
+      "name": "صالح يحيى محمد",
+      "serial": "155",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "894fs48iipcb",
+      "name": "محمد باسم يوسف",
+      "serial": "156",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "h6v0j9qija7m",
+      "name": "عبد الله علاء ابو بكر",
+      "serial": "157",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "sw8ugjiikcgj",
+      "name": "البراء وائل شاهين",
+      "serial": "158",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "tkkn0l1qkqaq",
+      "name": "خالد موسی",
+      "serial": "159",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "e5eb9xovl0ju",
+      "name": "راشد صالح شوبان",
+      "serial": "160",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "5dfn7ho8layy",
+      "name": "احمد طارق",
+      "serial": "161",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "y3hjhiqalkp6",
+      "name": "محمد امین",
+      "serial": "162",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "9tqbycjuluu2",
+      "name": "محمد محمود الدخاخني",
+      "serial": "163",
+      "halaqaId": "rcxvnfluem0b",
+      "level": "متوسط"
+    },
+    {
+      "id": "cemugdkrq3yy",
+      "name": "امجد تيسير كمال",
+      "serial": "164",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "mlr18vokqeuy",
+      "name": "محمود ضياء السيد",
+      "serial": "165",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "jlro389jqv9l",
+      "name": "فهد عبدالله سعيد",
+      "serial": "166",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "sinxha6qse5d",
+      "name": "كرم هاني مهدي",
+      "serial": "167",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "z5c5mhyospc9",
+      "name": "عمر محمد إبراهيم",
+      "serial": "168",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "hi2vc6n2t2ax",
+      "name": "سيف سامي صالح",
+      "serial": "169",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "0f7z5clwtgdd",
+      "name": "عبد القادر ماهر جبر",
+      "serial": "170",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "126ubg5ytoso",
+      "name": "اياد عبد الرحمن صالح",
+      "serial": "171",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "lzxbukeou001",
+      "name": "احمد محمد إسماعيل",
+      "serial": "172",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "1mql4ckxu9xc",
+      "name": "جواد محمد احمد",
+      "serial": "173",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "trapvnt3uqmp",
+      "name": "مالك محمد",
+      "serial": "174",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "qkebehqjv0js",
+      "name": "عبد الجبار نبيل",
+      "serial": "175",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "u0ws436ev9jk",
+      "name": "صالح محمد علي",
+      "serial": "176",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "d1nmr8z2vl20",
+      "name": "عبد العزيز نهار",
+      "serial": "177",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "ft3xht2evwpd",
+      "name": "احمد محمد قحطان",
+      "serial": "178",
+      "halaqaId": "7t48tahedsno",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "3sf00u3jx2gg",
+      "name": "عبد الله جميل",
+      "serial": "179",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "h60yzed2xmlk",
+      "name": "عمار علاء أبو بكر",
+      "serial": "180",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "cifh09llxyns",
+      "name": "عبد الرحمن احمد عبد الفتاح",
+      "serial": "181",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "6civ2u72yjig",
+      "name": "كعب عبد الله",
+      "serial": "182",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "2q2mbb7yyv1s",
+      "name": "موسی عبد الله",
+      "serial": "183",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "23cu5819z8s8",
+      "name": "غيث عبد الله سعيد",
+      "serial": "184",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "z4jttsm4ziy8",
+      "name": "محمد توفیق مطهر",
+      "serial": "185",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "ehvyy5iz0074",
+      "name": "اياد محمد",
+      "serial": "186",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "725lsykv0ht3",
+      "name": "صالح مختار",
+      "serial": "187",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "0uojb4xh0tif",
+      "name": "خالد مختار",
+      "serial": "188",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "81l4f5w9282v",
+      "name": "محمود احمد سويري",
+      "serial": "189",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "4f5iz7o52hnr",
+      "name": "لوي موفق",
+      "serial": "190",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "no4k0xrz2sjz",
+      "name": "حسین مختار",
+      "serial": "191",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "e51rclox3nn3",
+      "name": "مصطفى محمد على",
+      "serial": "192",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "u10h69ma3xx3",
+      "name": "عمار شریف",
+      "serial": "193",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "gx09lxts46xr",
+      "name": "محسن الذماري",
+      "serial": "194",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "1ruluzth6nlj",
+      "name": "محمد الذمارى",
+      "serial": "195",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "ba2rf54j827a",
+      "name": "عبد الله محمد",
+      "serial": "196",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "tduirwvj9uhi",
+      "name": "طارق اسلام",
+      "serial": "197",
+      "halaqaId": "brg99eqcdzpf",
+      "level": "ابتدائي"
+    },
+    {
+      "id": "9t50jhp5abwm",
+      "name": "عبدالله المزا2",
+      "serial": "198",
+      "halaqaId": "brg99eqcdzpf",
       "level": "ابتدائي"
     }
   ],
