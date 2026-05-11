@@ -14,43 +14,43 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Archive file 1
-        run: tar -czf backup1.tar.gz .css  # ضع مسار الملف هنا
+        run: tar -czf backup1.tar.gz css  # ضع مسار الملف هنا
 
       - name: Archive file 2
-        run: tar -czf backup2.tar.gz .data  # ضع مسار الملف هنا
+        run: tar -czf backup2.tar.gz data  # ضع مسار الملف هنا
 
       - name: Archive file 3
-        run: tar -czf backup3.tar.gz .js  # ضع مسار الملف هنا
+        run: tar -czf backup3.tar.gz js  # ضع مسار الملف هنا
 
       - name: Archive file 4
-        run: tar -czf backup4.tar.gz .media  # ضع مسار الملف هنا
+        run: tar -czf backup4.tar.gz media  # ضع مسار الملف هنا
 
       - name: Archive file 5
-        run: tar -czf backup5.tar.gz .pectirs  # ضع مسار الملف هنا
+        run: tar -czf backup5.tar.gz pectirs  # ضع مسار الملف هنا
 
       - name: Archive file 6
-        run: tar -czf backup6.tar.gz .README.md  # ضع مسار الملف هنا
+        run: tar -czf backup6.tar.gz README.md  # ضع مسار الملف هنا
 
       - name: Archive file 7
-        run: tar -czf backup7.tar.gz .admin.html  # ضع مسار الملف هنا
+        run: tar -czf backup7.tar.gz admin.html  # ضع مسار الملف هنا
 
       - name: Archive file 8
-        run: tar -czf backup8.tar.gz .index.html  # ضع مسار الملف هنا
+        run: tar -czf backup8.tar.gz index.html  # ضع مسار الملف هنا
 
       - name: Archive file 9
-        run: tar -czf backup9.tar.gz .page1.html  # ضع مسار الملف هنا
+        run: tar -czf backup9.tar.gz page1.html  # ضع مسار الملف هنا
 
       - name: Archive file 10
-        run: tar -czf backup10.tar.gz .page2.html  # ضع مسار الملف هنا
+        run: tar -czf backup10.tar.gz page2.html  # ضع مسار الملف هنا
 
       - name: Archive file 11
-        run: tar -czf backup11.tar.gz .page3.html  # ضع مسار الملف هنا
+        run: tar -czf backup11.tar.gz page3.html  # ضع مسار الملف هنا
 
       - name: Archive file 12
-        run: tar -czf backup12.tar.gz .serve.json  # ضع مسار الملف هنا
+        run: tar -czf backup12.tar.gz serve.json  # ضع مسار الملف هنا
 
       - name: Archive file 13
-        run: tar -czf backup13.tar.gz .teacher.html  # ضع مسار الملف هنا
+        run: tar -czf backup13.tar.gz teacher.html  # ضع مسار الملف هنا
 
       - name: Publish to GitHub Packages
         uses: actions/upload-artifact@v4
