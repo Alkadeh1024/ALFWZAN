@@ -1,6 +1,7 @@
 name: Daily Backup to GitHub Packages
 
 on:
+  workflow_dispatch:  # هذا هو السطر اللي أضفناه
   schedule:
     - cron: '0 21 * * *'  # كل يوم الساعة 9 مساءً بتوقيت السعودية
 
@@ -14,7 +15,7 @@ jobs:
 
       - name: Archive files
         run: |
-          tar -czf backup.tar.gz .  # أرشفة كل الملفات في المشروع
+          tar -czf backup.tar.gz .  # أرشفة كل الملفات
 
       - name: Publish to GitHub Packages
         uses: actions/upload-artifact@v3
