@@ -11,49 +11,62 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Archive file 1
-        run: tar -czf backup1.tar.gz css  # ضع مسار الملف هنا
+        run: tar -czf backup1.tar.gz css
 
       - name: Archive file 2
-        run: tar -czf backup2.tar.gz data  # ضع مسار الملف هنا
+        run: tar -czf backup2.tar.gz data
 
       - name: Archive file 3
-        run: tar -czf backup3.tar.gz js  # ضع مسار الملف هنا
+        run: tar -czf backup3.tar.gz js
 
       - name: Archive file 4
-        run: tar -czf backup4.tar.gz media  # ضع مسار الملف هنا
+        run: tar -czf backup4.tar.gz media
 
       - name: Archive file 5
-        run: tar -czf backup5.tar.gz pectirs  # ضع مسار الملف هنا
+        run: tar -czf backup5.tar.gz pictures
 
       - name: Archive file 6
-        run: tar -czf backup6.tar.gz README.md  # ضع مسار الملف هنا
+        run: tar -czf backup6.tar.gz README.md
 
       - name: Archive file 7
-        run: tar -czf backup7.tar.gz admin.html  # ضع مسار الملف هنا
+        run: tar -czf backup7.tar.gz admin.html
 
       - name: Archive file 8
-        run: tar -czf backup8.tar.gz index.html  # ضع مسار الملف هنا
+        run: tar -czf backup8.tar.gz index.html
 
       - name: Archive file 9
-        run: tar -czf backup9.tar.gz page1.html  # ضع مسار الملف هنا
+        run: tar -czf backup9.tar.gz page1.html
 
       - name: Archive file 10
-        run: tar -czf backup10.tar.gz page2.html  # ضع مسار الملف هنا
+        run: tar -czf backup10.tar.gz page2.html
 
       - name: Archive file 11
-        run: tar -czf backup11.tar.gz page3.html  # ضع مسار الملف هنا
+        run: tar -czf backup11.tar.gz page3.html
 
       - name: Archive file 12
-        run: tar -czf backup12.tar.gz serve.json  # ضع مسار الملف هنا
+        run: tar -czf backup12.tar.gz serve.json
 
       - name: Archive file 13
-        run: tar -czf backup13.tar.gz teacher.html  # ضع مسار الملف هنا
+        run: tar -czf backup13.tar.gz teacher.html
 
-      - name: Publish to GitHub Packages
+      - name: Publish all backups
         uses: actions/upload-artifact@v4
         with:
           name: daily-backup
-          path: backup.tar.gz  # هذا سيجمع الكل معاً
+          path: |
+            backup1.tar.gz
+            backup2.tar.gz
+            backup3.tar.gz
+            backup4.tar.gz
+            backup5.tar.gz
+            backup6.tar.gz
+            backup7.tar.gz
+            backup8.tar.gz
+            backup9.tar.gz
+            backup10.tar.gz
+            backup11.tar.gz
+            backup12.tar.gz
+            backup13.tar.gz
