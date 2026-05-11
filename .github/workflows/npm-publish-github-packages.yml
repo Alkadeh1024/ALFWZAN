@@ -1,0 +1,23 @@
+name: Daily Backup to GitHub Packages
+
+on:
+  schedule:
+    - cron: '0 21 * * *'  # كل يوم الساعة 9 مساءً بتوقيت السعودية
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Archive files
+        run: |
+          tar -czf backup.tar.gz .  # أرشفة كل الملفات في المشروع
+
+      - name: Publish to GitHub Packages
+        uses: actions/upload-artifact@v3
+        with:
+          name: daily-backup
+          path: backup.tar.gz
