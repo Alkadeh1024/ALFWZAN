@@ -18,7 +18,7 @@ jobs:
           tar -czf backup.tar.gz .  # أرشفة كل الملفات
 
       - name: Publish to GitHub Packages
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: daily-backup
           path: backup.tar.gz
