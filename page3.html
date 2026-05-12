@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>بحث الطلاب — مركز الفوزان</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
@@ -12,48 +13,32 @@
 <body>
   <div id="headerSlot"></div>
   <main>
-    <section class="hero" style="padding:46px 0 14px">
+    <section class="page-hero">
       <div class="container">
         <span class="eyebrow">﷽</span>
-        <h1 data-edit="students.title" style="margin-top:6px">بحث الطلاب</h1>
-        <p class="lead" data-edit="students.lead">يمكن لولي الأمر البحث عن ابنه برقم تسلسلي أو بالاسم أو باسم الحلقة لمعرفة الحضور وتقدير الحفظ.</p>
+        <h1 data-i18n="page3.title">بحث الطلاب</h1>
+        <p class="lead" data-i18n="page3.lead">ابحث عن طالب باسمه أو رمزه التسلسلي أو اسم حلقته لمعرفة الحضور والتقدير.</p>
+        <div class="date-strip" id="todayStrip" data-testid="today-strip"></div>
       </div>
     </section>
-    <section class="section">
-      <div class="container">
-        <div class="search-card">
-          <div class="row">
-            <div class="field">
-              <label data-i18n="fld_serial">الرقم التسلسلي</label>
-              <input type="text" id="qSerial" placeholder="1024" data-testid="search-serial"/>
-            </div>
-            <div class="field">
-              <label data-i18n="fld_name">اسم الطالب</label>
-              <input type="text" id="qName" data-testid="search-name"/>
-            </div>
-            <div class="field">
-              <label data-i18n="fld_halaqa">اسم الحلقة</label>
-              <input type="text" id="qHalaqa" data-testid="search-halaqa"/>
-            </div>
-            <div class="field">
-              <label data-i18n="fld_level">المرحلة</label>
-              <select id="qLevel" data-testid="search-level">
-                <option value="" data-i18n="fld_all">الكل</option>
-                <option data-i18n="lvl_primary">ابتدائي</option>
-                <option data-i18n="lvl_middle">متوسط</option>
-                <option data-i18n="lvl_high">ثانوي</option>
-              </select>
-            </div>
-          </div>
-          <button class="btn btn-primary" id="searchBtn" data-testid="search-btn" data-i18n="search">بحث</button>
+    <div class="container section">
+      <div class="search-card">
+        <div class="row">
+          <div class="field"><label data-i18n="page3.f.serial">الرقم التسلسلي</label><input type="text" id="qSerial" data-testid="search-serial" data-i18n-ph="page3.ph.serial" placeholder="مثال: 001"/></div>
+          <div class="field"><label data-i18n="page3.f.name">اسم الطالب</label><input type="text" id="qName" data-testid="search-name" data-i18n-ph="page3.ph.name" placeholder="ادخل جزء من الاسم"/></div>
+          <div class="field"><label data-i18n="page3.f.halaqa">اسم الحلقة</label><input type="text" id="qHalaqa" data-testid="search-halaqa" data-i18n-ph="page3.ph.halaqa" placeholder="ادخل جزء من اسم الحلقة"/></div>
         </div>
-
-        <div id="results" data-testid="search-results"></div>
-        <div id="studentDetail" data-testid="student-detail" style="margin-top:18px"></div>
+        <div class="search-actions">
+          <button class="btn btn-primary" id="searchBtn" data-testid="search-btn" data-i18n="page3.btn.search">بحث</button>
+          <button class="btn btn-ghost" id="resetBtn" data-testid="search-reset" data-i18n="page3.btn.reset">مسح</button>
+        </div>
       </div>
-    </section>
+      <div id="results" data-testid="search-results"></div>
+      <div id="studentDetail" data-testid="student-detail"></div>
+    </div>
   </main>
   <div id="footerSlot"></div>
+  <script src="js/data.js"></script>
   <script src="js/common.js"></script>
   <script src="js/page3.js"></script>
 </body>

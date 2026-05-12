@@ -1,96 +1,152 @@
-document.addEventListener('DOMContentLoaded', async ()=>{
-  await initCommon('stu');
-  document.getElementById('searchBtn').addEventListener('click', runSearch);
-  ['qSerial','qName','qHalaqa','qLevel'].forEach(id=>{
-    document.getElementById(id).addEventListener('keydown', e=>{ if(e.key==='Enter') runSearch(); });
+/* page3.js — student search */
+(async function () {
+  await bootCommon();
+  renderTodayStrip();
+  bindSearch();
+  showInitialHint();
+})();
+
+function renderTodayStrip() {
+  const el = document.getElementById('todayStrip');
+  if (!el) return;
+  const d = new Date();
+  el.innerHTML = `${formatGregorian(d)} <span class="hijri-sep">/</span> ${formatHijri(d)}`;
+}
+
+function showInitialHint() {
+  const root = document.getElementById('results');
+  if (root) root.innerHTML = `<div class="empty-state">${t('page3.hint')}</div>`;
+  const det = document.getElementById('studentDetail');
+  if (det) det.innerHTML = '';
+}
+
+function bindSearch() {
+  const btn = document.getElementById('searchBtn');
+  const reset = document.getElementById('resetBtn');
+  if (btn) btn.addEventListener('click', doSearch);
+  if (reset) reset.addEventListener('click', () => {
+    ['qSerial', 'qName', 'qHalaqa'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    showInitialHint();
   });
-});
-
-function runSearch(){
-  const serial = document.getElementById('qSerial').value.trim();
-  const name   = document.getElementById('qName').value.trim();
-  const halaqa = document.getElementById('qHalaqa').value.trim();
-  const level  = document.getElementById('qLevel').value;
-  const out = document.getElementById('results');
-  const detail = document.getElementById('studentDetail'); detail.innerHTML='';
-
-  let list = DATA.students.slice();
-  if(serial) list = list.filter(s => (s.serial||'').toString().includes(serial));
-  if(name)   list = list.filter(s => (s.name||'').includes(name));
-  if(halaqa){
-    const hIds = DATA.halaqat.filter(h=>h.name.includes(halaqa)).map(h=>h.id);
-    list = list.filter(s => hIds.includes(s.halaqaId));
-  }
-  if(level) list = list.filter(s => s.level === level);
-
-  if(!list.length){ out.innerHTML=`<div class="empty">${t('no_results')}</div>`; return; }
-
-  out.innerHTML = `<div class="table-wrap"><table class="tbl" data-testid="results-table">
-    <thead><tr><th>${t('th_serial')}</th><th>${t('th_name')}</th><th>${t('th_halaqa')}</th><th>${t('th_level')}</th><th></th></tr></thead>
-    <tbody>${list.map(s=>{
-      const h = DATA.halaqat.find(x=>x.id===s.halaqaId);
-      return `<tr><td>${escapeHTML(s.serial)}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(h?.name||'-')}</td><td>${escapeHTML(s.level||'-')}</td>
-        <td><button class="btn btn-sm btn-ghost" data-id="${s.id}" data-testid="view-student">${t('view_details')}</button></td></tr>`;
-    }).join('')}</tbody></table></div>`;
-
-  out.querySelectorAll('button[data-id]').forEach(b=>{
-    b.addEventListener('click', ()=> showStudent(b.dataset.id));
+  ['qSerial', 'qName', 'qHalaqa'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('keypress', e => { if (e.key === 'Enter') doSearch(); });
   });
 }
 
-function showStudent(id){
-  const s = DATA.students.find(x=>x.id===id); if(!s) return;
-  const h = DATA.halaqat.find(x=>x.id===s.halaqaId);
-  const grades = t('grades');
-
-  // Build last 6 weeks of attendance (Sun-Thu), most recent first
-  const weeks = [];
-  let anchor = weekStart(new Date());
-  for(let w=0; w<6; w++){
-    const start = addDays(anchor, -7*w);
-    const days = [];
-    let hasAny = false;
-    for(let i=0;i<5;i++){
-      const d = addDays(start, i);
-      const ymd = fmtYMD(d);
-      const rec = (DATA.attendance[ymd]||{})[id];
-      if(rec) hasAny = true;
-      days.push({d, ymd, rec});
-    }
-    if(hasAny || w === 0) weeks.push({start, days});
+function doSearch() {
+  const sQ = document.getElementById('qSerial').value.trim().toLowerCase();
+  const nQ = document.getElementById('qName').value.trim().toLowerCase();
+  const hQ = document.getElementById('qHalaqa').value.trim().toLowerCase();
+  if (!sQ && !nQ && !hQ) {
+    document.getElementById('results').innerHTML = `<div class="empty-state">${t('page3.hint.required')}</div>`;
+    document.getElementById('studentDetail').innerHTML = '';
+    return;
   }
-
-  const dayNames = t('days');
-  let html = `<div class="search-card">
-    <h2 style="font-family:'Aref Ruqaa',serif;color:var(--primary);margin:0 0 6px">${escapeHTML(s.name)}</h2>
-    <p class="muted" style="margin:0 0 14px">
-      ${t('th_serial')}: <b>${escapeHTML(s.serial)}</b> — ${t('th_halaqa')}: <b>${escapeHTML(h?.name||'-')}</b> — ${t('th_level')}: <b>${escapeHTML(s.level||'-')}</b>
-    </p>
-    <h3 style="font-family:'Aref Ruqaa',serif;color:var(--primary)">${t('student_attendance')}</h3>`;
-
-  weeks.forEach(({start, days})=>{
-    const fromS = fmtDateShort(start);
-    const toS   = fmtDateShort(addDays(start, 4));
-    const range = t('week_range').replace('{from}', fromS).replace('{to}', toS);
-    const hasRecord = days.some(x=>x.rec);
-    html += `<div class="week-block" data-testid="week-block">
-      <div class="week-block-head">${t('week_label')}: ${range}</div>
-      ${hasRecord ? `<div class="table-wrap"><table class="tbl">
-        <thead><tr>${dayNames.map((dn,i)=>`<th>${dn}<br><small class="muted">${fmtDateShort(days[i].d)}</small></th>`).join('')}</tr></thead>
-        <tbody><tr>${days.map(({rec})=>{
-          if(!rec) return `<td><span class="muted">${t('not_recorded')}</span></td>`;
-          const gIdx = (typeof rec.gradeIdx === 'number') ? rec.gradeIdx
-                      : (rec.grade ? I18N.ar.grades.indexOf(rec.grade) : -1);
-          const gLabel = gIdx >=0 ? grades[gIdx] : '';
-          const status = rec.present
-            ? `<span class="att-present-pill">${t('present')}</span>`
-            : `<span class="att-absent-pill">${t('absent')}</span>`;
-          return `<td>${status}${gLabel?`<br><small class="muted">${escapeHTML(gLabel)}</small>`:''}</td>`;
-        }).join('')}</tr></tbody>
-      </table></div>` : `<div class="empty" style="margin:0">${t('no_attendance')}</div>`}
-    </div>`;
+  const halaqat = Store.data.halaqat || [];
+  const list = (Store.data.students || []).filter(s => {
+    const h = halaqat.find(x => x.id === s.halaqaId);
+    const okS = !sQ || (s.serial || '').toLowerCase().includes(sQ);
+    const okN = !nQ || (s.name || '').toLowerCase().includes(nQ);
+    const okH = !hQ || (h && (h.name || '').toLowerCase().includes(hQ));
+    return okS && okN && okH;
   });
+  renderResults(list);
+  document.getElementById('studentDetail').innerHTML = '';
+}
 
-  html += `</div>`;
-  document.getElementById('studentDetail').innerHTML = html;
+function renderResults(list) {
+  const root = document.getElementById('results');
+  if (!root) return;
+  if (!list.length) { root.innerHTML = `<div class="empty-state">${t('page3.no.results')}</div>`; return; }
+  const halaqat = Store.data.halaqat || [];
+  root.innerHTML = list.map(s => {
+    const h = halaqat.find(x => x.id === s.halaqaId);
+    return `<div class="student-card" data-id="${s.id}" data-testid="student-${s.serial}">
+      <h3>${escapeHtml(s.name)}</h3>
+      <p>${t('page3.serial.lbl')} <b>${escapeHtml(s.serial)}</b></p>
+      <p>${t('page3.halaqa.lbl')} ${escapeHtml(h ? h.name : '—')}</p>
+      ${s.grade ? `<p>الصف: <b>${escapeHtml(s.grade)}</b></p>` : ''}
+      ${h ? `<span class="badge">${escapeHtml(h.level)}</span>` : ''}
+    </div>`;
+  }).join('');
+  root.querySelectorAll('.student-card').forEach(el => {
+    el.addEventListener('click', () => showStudent(el.dataset.id));
+  });
+}
+
+function showStudent(id) {
+  const s = (Store.data.students || []).find(x => x.id === id);
+  if (!s) return;
+  const halaqat = Store.data.halaqat || [];
+  const h = halaqat.find(x => x.id === s.halaqaId);
+  const detail = document.getElementById('studentDetail');
+  const days = weekDays(new Date());
+  const att = s.attendance || {};
+  const rows = days.map((d, i) => {
+    const key = isoDate(d);
+    const rec = att[key] || {};
+    const presTag = rec.present === true ? `<span class="tag present">${t('tag.present')}</span>` :
+                    rec.present === false ? `<span class="tag absent">${t('tag.absent')}</span>` :
+                    '<span class="tag none">—</span>';
+    const gReview = rec.gradeReview;
+    const gHifz = rec.gradeHifz != null ? rec.gradeHifz : rec.grade;
+    const revTag = gReview ? `<span class="tag ${gradeClass(gReview)}">${escapeHtml(gReview)}</span>` : '<span class="tag none">—</span>';
+    const hifzTag = gHifz ? `<span class="tag ${gradeClass(gHifz)}">${escapeHtml(gHifz)}</span>` : '<span class="tag none">—</span>';
+    return `<div class="attendance-row">
+      <span class="day-name">${t('day.' + i)}<br><small style="color:var(--muted)">${formatGregorian(d)}<br>${formatHijri(d)}</small></span>
+      <span>${presTag}</span>
+      <span>${revTag}</span>
+      <span>${hifzTag}</span>
+    </div>`;
+  }).join('');
+  detail.innerHTML = `<div class="detail-panel" data-testid="detail-${s.serial}">
+    <div class="detail-head">
+      <div>
+        <h2>${escapeHtml(s.name)}</h2>
+        <div class="detail-info">
+          <span>${t('page3.serial.lbl')} <b>${escapeHtml(s.serial)}</b></span>
+          <span>${t('page3.halaqa.lbl')} <b>${escapeHtml(h ? h.name : '—')}</b></span>
+          ${h ? `<span>${t('page3.stage.lbl')} <b>${escapeHtml(h.level)}</b></span>` : ''}
+          ${s.grade ? `<span>الصف: <b>${escapeHtml(s.grade)}</b></span>` : ''}
+        </div>
+      </div>
+    </div>
+    <div class="attendance-week">
+      <h3>${t('page3.week.title')}</h3>
+      <div class="attendance-row attendance-head">
+        <span>${t('page3.col.day')}</span><span>${t('page3.col.att')}</span><span>${t('page3.col.rev')}</span><span>${t('page3.col.hifz')}</span>
+      </div>
+      ${rows}
+    </div>
+  </div>`;
+  detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function gradeClass(g) {
+  switch (g) {
+    case 'ممتاز': return 'g-mumtaz';
+    case 'جيد جدا': case 'جيد جداً': return 'g-jvg';
+    case 'جيد': return 'g-jyd';
+    case 'مقبول': return 'g-maq';
+    case 'لم يحفظ': return 'g-no';
+    default: return 'none';
+  }
+}
+function isoDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function weekDays(today) {
+  const t = new Date(today);
+  const day = t.getDay();
+  const sun = new Date(t); sun.setDate(t.getDate() - day);
+  const out = [];
+  for (let i = 0; i < 5; i++) {
+    const d = new Date(sun); d.setDate(sun.getDate() + i);
+    out.push(d);
+  }
+  return out;
 }

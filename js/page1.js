@@ -1,37 +1,56 @@
-document.addEventListener('DOMContentLoaded', async ()=>{
-  await initCommon('ach');
+/* page1.js — achievements categorized */
+(async function () {
+  await bootCommon();
   renderAchievements();
-});
+})();
 
-async function renderAchievements(){
-  const grid = document.getElementById('achGrid');
-  if(!DATA.achievements.length){
-    grid.innerHTML = '<div class="empty" data-testid="ach-empty">لم تُضف إنجازات بعد. يستطيع المشرف إضافتها من لوحة التحكم.</div>';
-    return;
-  }
-  grid.innerHTML='';
-  for(const item of DATA.achievements){
-    const url = await mediaUrl(item);
-    const card = document.createElement('div');
-    card.className='achievement-card';
-    card.setAttribute('data-testid','ach-card');
-    const media = document.createElement('div'); media.className='media';
-    if(!url){
-      media.innerHTML = '<div class="empty" style="margin:0">ملف غير متوفر</div>';
-    } else if(item.type==='video'){
-      const v=document.createElement('video'); v.src=url; v.controls=true; v.preload='metadata';
-      media.appendChild(v);
-      media.appendChild(buildExpandBtn(item, url));
+const CATS = [
+  { key: 'certificates', container: 'achCert', empty: 'achCertEmpty' },
+  { key: 'honors',       container: 'achHonor', empty: 'achHonorEmpty' },
+  { key: 'programs',     container: 'achProgram', empty: 'achProgramEmpty' }
+];
+
+function renderAchievements() {
+  const all = Store.data.achievements || [];
+  CATS.forEach(c => {
+    const items = all.filter(a => (a.category || 'certificates') === c.key);
+    const grid = document.getElementById(c.container);
+    const empty = document.getElementById(c.empty);
+    if (!grid) return;
+    if (!items.length) { grid.innerHTML = ''; if (empty) empty.style.display = 'block'; return; }
+    if (empty) empty.style.display = 'none';
+    grid.innerHTML = items.map((it, i) => renderCard(it, i, c.key)).join('');
+    grid.querySelectorAll('.gallery-media').forEach(el => {
+      el.addEventListener('click', () => {
+        const it = items[+el.dataset.i];
+        openLightbox({ type: it.type, src: it.src, caption: it.title || it.description });
+      });
+    });
+  });
+}
+
+function renderCard(it, i, cat) {
+  const isVideo = it.type === 'video';
+  const isYT = isVideo && (it.src.includes('youtube.com') || it.src.includes('youtu.be'));
+  let media;
+  if (isVideo) {
+    if (isYT) {
+      media = `<img src="https://img.youtube.com/vi/${ytGet(it.src)}/hqdefault.jpg" alt=""/><div class="play-overlay">▶</div>`;
     } else {
-      const img=document.createElement('img'); img.src=url; img.alt=item.title||'';
-      media.style.cursor='zoom-in';
-      media.addEventListener('click', ()=> openMediaLightbox('image', url, item.title));
-      media.appendChild(img);
-      media.appendChild(buildExpandBtn(item, url));
+      media = `<video src="${escapeHtml(it.src)}" muted></video><div class="play-overlay">▶</div>`;
     }
-    const body = document.createElement('div'); body.className='body';
-    body.innerHTML = `<h3>${escapeHTML(item.title||'')}</h3><p>${escapeHTML(item.desc||'')}</p>`;
-    card.appendChild(media); card.appendChild(body);
-    grid.appendChild(card);
+  } else {
+    media = `<img src="${escapeHtml(it.src)}" alt="${escapeHtml(it.title||'')}"/>`;
   }
+  return `<article class="gallery-card" data-testid="ach-${cat}-${i}">
+    <div class="gallery-media" data-i="${i}">${media}</div>
+    <div class="gallery-body">
+      <h3>${escapeHtml(it.title || '—')}</h3>
+      ${it.description ? `<p>${escapeHtml(it.description)}</p>` : ''}
+    </div>
+  </article>`;
+}
+function ytGet(url) {
+  const m = url.match(/(?:youtube\.com\/.*[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([^?&]+)/);
+  return m ? m[1] : '';
 }

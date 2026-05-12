@@ -1,577 +1,522 @@
-/* ============== Alfwzan Center — Common (v2) ============== */
-/* localStorage (data) + IndexedDB (media blobs) + GitHub publish + auto-pull */
+/* ============================================
+   common.js — shared logic (header/footer/data)
+   ============================================ */
 
-const STORE_KEY = 'alfwzan_v1';
-const AUTH_KEY  = 'alfwzan_auth';
-const GH_KEY    = 'alfwzan_gh';
-const PENDING_KEY = 'alfwzan_pending_del';
-const REMOTE_FLAG = 'alfwzan_loaded_remote';
-const LANG_KEY  = 'alfwzan_lang';
+const STORAGE_KEY = 'alfwzan_site_v1';
+const SESSION_KEY = 'alfwzan_session_v1';
+const LANG_KEY = 'alfwzan_lang_v1';
 
-const ADMIN_USER   = 'alfwzan@admin';
-const ADMIN_PASS   = 'Alfwzan1900';
-const TEACHER_USER = 'alfwzan@msh';
-const TEACHER_PASS = 'Alfwzan1999';
-
-/* ===== i18n ===== */
-function getLang(){ return localStorage.getItem(LANG_KEY) || 'ar' }
-function setLang(l){ localStorage.setItem(LANG_KEY, l); location.reload() }
-function applyDirection(){
-  const lang = getLang();
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.body && document.body.classList.toggle('lang-en', lang === 'en');
-}
-const I18N = {
+// ---- i18n ----
+const I18N_DICT = {
   ar: {
-    nav_home:'الرئيسية', nav_ach:'الإنجازات', nav_act:'الأنشطة', nav_stu:'الطلاب', nav_admin:'دخول المشرف',
-    cta_register:'سجّل الآن في الحلقات', cta_about:'تعرّف علينا',
-    stats_students:'طالب', stats_teachers:'معلم', stats_years:'سنة عمل',
-    kicker_about:'من نحن', kicker_register:'انضم إلينا',
-    register_step1:'املأ نموذج التسجيل', register_step2:'تحديد الحلقة المناسبة', register_step3:'بدء رحلة الحفظ',
-    register_open:'فتح نموذج التسجيل',
-    hadith:'خيرُكُم مَن تعلَّمَ القرآنَ وعلَّمَهُ', hadith_ref:'الراوي : عثمان بن عفان | المحدث : الألباني | المصدر : صحيح الترمذي',
-    quick_links:'روابط سريعة', contact:'تواصل',
-    about_empty:'لم تُضف صور أو فيديوهات بعد. يستطيع المشرف إضافتها من لوحة التحكم.',
-    ach_empty:'لم تُضف إنجازات بعد. يستطيع المشرف إضافتها من لوحة التحكم.',
-    sec_current:'الأنشطة الحالية', sec_upcoming:'الأنشطة القادمة',
-    no_current:'لا توجد أنشطة جارية حاليا.', no_upcoming:'لا توجد أنشطة قادمة حاليا.',
-    starts_at:'يبدأ', ends_at:'ينتهي',
-    cd_day:'يوم', cd_hour:'ساعة', cd_min:'دقيقة', cd_sec:'ثانية',
-    tag_now:'جارٍ الآن', tag_upcoming:'قادم',
-    search:'بحث', view_details:'عرض التفاصيل', no_results:'لا توجد نتائج مطابقة.',
-    fld_serial:'الرقم التسلسلي', fld_name:'اسم الطالب', fld_halaqa:'اسم الحلقة', fld_level:'المرحلة', fld_all:'الكل',
-    th_serial:'الرقم', th_name:'الاسم', th_halaqa:'الحلقة', th_level:'المرحلة',
-    lvl_primary:'ابتدائي', lvl_middle:'متوسط', lvl_high:'ثانوي',
-    days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'],
-    days_full:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
-    week_label:'الأسبوع', prev_week:'السابق', next_week:'التالي', this_week:'الأسبوع الحالي',
-    week_range:'من {from} إلى {to}',
-    present:'حاضر', absent:'غائب', not_recorded:'لم يُسجّل',
-    grade_label:'تقدير الحفظ',
-    grades:['ممتاز','جيد جدا','جيد','مقبول','لم يحفظ'],
-    no_attendance:'لا توجد سجلات تحضير لهذا الأسبوع.',
-    student_attendance:'سجل حضور الطالب',
-    halaqa_search:'ابحث بالحلقة', stu_filter:'بحث باسم الطالب',
-    halaqa_picker:'اختر الحلقة لعرض التحضير الأسبوعي',
-    teacher_title:'التحضير وتقدير الحفظ',
-    save:'حفظ', clear:'مسح', logout:'تسجيل خروج', login:'دخول',
-    saved:'تم الحفظ',
-    lang_switch:'EN'
+    'brand.sub': 'لتحفيظ القرآن الكريم',
+    'nav.home': 'الرئيسية',
+    'nav.ach': 'الإنجازات',
+    'nav.act': 'الأنشطة',
+    'nav.search': 'بحث الطلاب',
+    'nav.admin': 'تسجيل دخول المشرف',
+    'lang.switch': 'EN',
+    'hero.cta.register': 'سجّل الآن في الحلقات',
+    'hero.cta.about': 'تعرّف علينا',
+    'stats.students': 'طالب',
+    'stats.teachers': 'معلم',
+    'stats.years': 'سنة عمل',
+    'about.kicker': 'من نحن',
+    'register.kicker': 'انضم إلينا',
+    'register.open': 'فتح نموذج التسجيل',
+    'register.step1': 'املأ نموذج التسجيل',
+    'register.step2': 'تحديد الحلقة المناسبة',
+    'register.step3': 'بدء رحلة الحفظ',
+    'page1.title': 'إنجازاتنا',
+    'page1.lead': 'تكريم الطلاب المثاليين، شهادات، وصور من فعاليات المركز ومسابقاته.',
+    'page1.cat.certificates': 'الشهادات',
+    'page1.cat.honors': 'التكريمات',
+    'page1.cat.programs': 'البرامج',
+    'page1.empty': 'لا توجد إنجازات منشورة بعد.',
+    'page2.title': 'أنشطة المركز',
+    'page2.lead': 'تابع الأنشطة الحالية والقادمة، مع عدّاد تنازلي حتى موعد كل نشاط.',
+    'page2.upcoming': 'الأنشطة القادمة',
+    'page2.current': 'الأنشطة الحالية',
+    'page2.past': 'الأنشطة السابقة',
+    'page2.empty.up': 'لا توجد أنشطة قادمة حالياً.',
+    'page2.empty.cur': 'لا توجد أنشطة حالية الآن.',
+    'page2.empty.past': 'لا توجد أنشطة سابقة.',
+    'page2.live': 'جارٍ الآن',
+    'page2.starts': 'يبدأ:',
+    'page2.started': 'بدأ:',
+    'page2.ended': 'انتهى:',
+    'page2.cd.day': 'يوم',
+    'page2.cd.hour': 'ساعة',
+    'page2.cd.min': 'دقيقة',
+    'page2.cd.sec': 'ثانية',
+    'page3.title': 'بحث الطلاب',
+    'page3.lead': 'ابحث عن طالب باسمه أو رمزه التسلسلي أو اسم حلقته لمعرفة الحضور والتقدير.',
+    'page3.f.serial': 'الرقم التسلسلي',
+    'page3.f.name': 'اسم الطالب',
+    'page3.f.halaqa': 'اسم الحلقة',
+    'page3.ph.serial': 'مثال: 001',
+    'page3.ph.name': 'ادخل جزء من الاسم',
+    'page3.ph.halaqa': 'ادخل جزء من اسم الحلقة',
+    'page3.btn.search': 'بحث',
+    'page3.btn.reset': 'مسح',
+    'page3.hint': 'ابحث بالرقم التسلسلي أو اسم الطالب أو اسم الحلقة لعرض بياناته.',
+    'page3.hint.required': 'يرجى إدخال الرقم التسلسلي أو الاسم أو اسم الحلقة للبحث.',
+    'page3.no.results': 'لا يوجد طلاب مطابقون.',
+    'page3.week.title': 'الحضور والتقديرات — الأسبوع الحالي',
+    'page3.col.day': 'اليوم',
+    'page3.col.att': 'الحضور',
+    'page3.col.rev': 'مراجعة',
+    'page3.col.hifz': 'حفظ',
+    'page3.serial.lbl': 'الرقم:',
+    'page3.halaqa.lbl': 'الحلقة:',
+    'page3.stage.lbl': 'المرحلة:',
+    'tag.present': 'حاضر',
+    'tag.absent': 'غائب',
+    'day.0': 'الأحد', 'day.1': 'الاثنين', 'day.2': 'الثلاثاء', 'day.3': 'الأربعاء', 'day.4': 'الخميس',
+    'footer.about': 'بيت يجمع القلوب على كتاب الله، يرعى الناشئة بالتلاوة والحفظ والتجويد.',
+    'footer.links': 'روابط',
+    'footer.mgmt': 'الإدارة',
+    'footer.copyright': 'جميع الحقوق محفوظة',
+    'hijri': 'هـ',
+    'gregorian': 'م'
   },
   en: {
-    nav_home:'Home', nav_ach:'Achievements', nav_act:'Activities', nav_stu:'Students', nav_admin:'Admin Login',
-    cta_register:'Register in a Halaqa', cta_about:'About us',
-    stats_students:'Students', stats_teachers:'Teachers', stats_years:'Years',
-    kicker_about:'About', kicker_register:'Join us',
-    register_step1:'Fill the registration form', register_step2:'Choose your halaqa', register_step3:'Begin your Quran journey',
-    register_open:'Open registration form',
-    hadith:'The best among you is the one who learns the Quran and teaches it',
-    hadith_ref:'Narrator: Uthman ibn Affan | Source: Sahih al-Tirmidhi',
-    quick_links:'Quick Links', contact:'Contact',
-    about_empty:'No photos or videos yet. The admin can add them from the dashboard.',
-    ach_empty:'No achievements yet. The admin can add them from the dashboard.',
-    sec_current:'Current activities', sec_upcoming:'Upcoming activities',
-    no_current:'No current activities.', no_upcoming:'No upcoming activities.',
-    starts_at:'Starts', ends_at:'Ends',
-    cd_day:'day', cd_hour:'hour', cd_min:'min', cd_sec:'sec',
-    tag_now:'Live now', tag_upcoming:'Upcoming',
-    search:'Search', view_details:'View details', no_results:'No matching results.',
-    fld_serial:'Serial number', fld_name:'Student name', fld_halaqa:'Halaqa name', fld_level:'Stage', fld_all:'All',
-    th_serial:'No.', th_name:'Name', th_halaqa:'Halaqa', th_level:'Stage',
-    lvl_primary:'Primary', lvl_middle:'Intermediate', lvl_high:'High',
-    days:['Sunday','Monday','Tuesday','Wednesday','Thursday'],
-    days_full:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
-    week_label:'Week', prev_week:'Prev', next_week:'Next', this_week:'This week',
-    week_range:'from {from} to {to}',
-    present:'Present', absent:'Absent', not_recorded:'Not recorded',
-    grade_label:'Memorization grade',
-    grades:['Excellent','Very good','Good','Acceptable','Not memorized'],
-    no_attendance:'No attendance records for this week.',
-    student_attendance:'Attendance record',
-    halaqa_search:'Search halaqa', stu_filter:'Filter by student name',
-    halaqa_picker:'Pick a halaqa to view the weekly attendance',
-    teacher_title:'Attendance & Memorization',
-    save:'Save', clear:'Clear', logout:'Logout', login:'Login',
-    saved:'Saved',
-    lang_switch:'AR'
+    'brand.sub': 'Quran Memorization Center',
+    'nav.home': 'Home',
+    'nav.ach': 'Achievements',
+    'nav.act': 'Activities',
+    'nav.search': 'Find a Student',
+    'nav.admin': 'Admin Login',
+    'lang.switch': 'AR',
+    'hero.cta.register': 'Register Now',
+    'hero.cta.about': 'About Us',
+    'stats.students': 'students',
+    'stats.teachers': 'teachers',
+    'stats.years': 'years',
+    'about.kicker': 'About Us',
+    'register.kicker': 'Join Us',
+    'register.open': 'Open Registration Form',
+    'register.step1': 'Fill out the form',
+    'register.step2': 'Pick your halaqa',
+    'register.step3': 'Begin the journey',
+    'page1.title': 'Our Achievements',
+    'page1.lead': 'Honors for outstanding students, certificates, and photos from our programs.',
+    'page1.cat.certificates': 'Certificates',
+    'page1.cat.honors': 'Honors',
+    'page1.cat.programs': 'Programs',
+    'page1.empty': 'No achievements published yet.',
+    'page2.title': 'Center Activities',
+    'page2.lead': 'Follow current and upcoming activities with live countdowns.',
+    'page2.upcoming': 'Upcoming Activities',
+    'page2.current': 'Current Activities',
+    'page2.past': 'Past Activities',
+    'page2.empty.up': 'No upcoming activities yet.',
+    'page2.empty.cur': 'No current activities now.',
+    'page2.empty.past': 'No past activities.',
+    'page2.live': 'Live now',
+    'page2.starts': 'Starts:',
+    'page2.started': 'Started:',
+    'page2.ended': 'Ended:',
+    'page2.cd.day': 'day',
+    'page2.cd.hour': 'hour',
+    'page2.cd.min': 'min',
+    'page2.cd.sec': 'sec',
+    'page3.title': 'Find a Student',
+    'page3.lead': 'Search by name, serial number, or halaqa name.',
+    'page3.f.serial': 'Serial number',
+    'page3.f.name': 'Student name',
+    'page3.f.halaqa': 'Halaqa name',
+    'page3.ph.serial': 'e.g. 001',
+    'page3.ph.name': 'part of the name',
+    'page3.ph.halaqa': 'part of the halaqa name',
+    'page3.btn.search': 'Search',
+    'page3.btn.reset': 'Clear',
+    'page3.hint': 'Search by serial, name, or halaqa to view a student.',
+    'page3.hint.required': 'Please enter a serial, name, or halaqa to search.',
+    'page3.no.results': 'No matching students.',
+    'page3.week.title': 'This Week — Attendance & Grades',
+    'page3.col.day': 'Day',
+    'page3.col.att': 'Attendance',
+    'page3.col.rev': 'Review',
+    'page3.col.hifz': 'Memorization',
+    'page3.serial.lbl': 'Serial:',
+    'page3.halaqa.lbl': 'Halaqa:',
+    'page3.stage.lbl': 'Stage:',
+    'tag.present': 'Present',
+    'tag.absent': 'Absent',
+    'day.0': 'Sunday', 'day.1': 'Monday', 'day.2': 'Tuesday', 'day.3': 'Wednesday', 'day.4': 'Thursday',
+    'footer.about': 'A home that gathers hearts on the Book of Allah, nurturing the young with recitation and memorization.',
+    'footer.links': 'Links',
+    'footer.mgmt': 'Administration',
+    'footer.copyright': 'All rights reserved',
+    'hijri': 'AH',
+    'gregorian': 'CE'
   }
 };
-function t(key){ const d=I18N[getLang()]||I18N.ar; return d[key]!==undefined ? d[key] : (I18N.ar[key]||key) }
-function tx(key){
-  if(getLang()==='en' && DATA.texts[key+'.en']) return DATA.texts[key+'.en'];
-  return DATA.texts[key] || '';
+const I18N = {
+  get current() {
+    return localStorage.getItem(LANG_KEY) || 'ar';
+  },
+  set(lang) {
+    localStorage.setItem(LANG_KEY, lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  },
+  toggle() {
+    this.set(this.current === 'ar' ? 'en' : 'ar');
+    location.reload();
+  },
+  t(key) {
+    const lang = this.current;
+    return (I18N_DICT[lang] && I18N_DICT[lang][key]) || I18N_DICT.ar[key] || key;
+  }
+};
+function t(k) { return I18N.t(k); }
+function applyI18n(root) {
+  (root || document).querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n'); el.textContent = t(k);
+  });
+  (root || document).querySelectorAll('[data-i18n-ph]').forEach(el => {
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+  });
 }
 
-/* Week helpers (Sunday → Thursday) */
-function weekStart(d){
-  const x = new Date(d); x.setHours(0,0,0,0);
-  const day = x.getDay(); // 0=Sun..6=Sat
-  if(day === 5) x.setDate(x.getDate()+2);       // Fri → next Sun
-  else if(day === 6) x.setDate(x.getDate()+1);  // Sat → next Sun
-  else x.setDate(x.getDate() - day);             // Sun..Thu → that Sunday
-  return x;
+// ---- Date helpers (Gregorian + Hijri) ----
+function formatGregorian(d, lang) {
+  lang = lang || I18N.current;
+  const locale = lang === 'ar' ? 'ar' : 'en-GB';
+  try {
+    return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+  } catch (e) { return d.toISOString().slice(0, 10); }
 }
-function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x }
-function fmtYMD(d){
-  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0');
-  return `${y}-${m}-${dd}`;
+function formatHijri(d, lang) {
+  lang = lang || I18N.current;
+  const locale = lang === 'ar' ? 'ar-SA-u-ca-islamic-umalqura' : 'en-u-ca-islamic-umalqura';
+  try {
+    return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+  } catch (e) { return ''; }
 }
-function fmtDateShort(d){
-  const lang = getLang();
-  return new Intl.DateTimeFormat(lang==='ar'?'ar-EG':'en-US', {day:'2-digit', month:'short'}).format(d);
+function dualDate(d) {
+  const g = formatGregorian(d);
+  const h = formatHijri(d);
+  return h ? `${g} <small style="color:var(--muted)">/ ${h}</small>` : g;
 }
 
+// ---- Default data shape ----
+const _BUNDLED = (typeof window !== 'undefined' && window.BUNDLED_DATA) || {};
 const DEFAULT_DATA = {
+  site: { name: 'مركز الفوزان', logo: '', registerUrl: '#' },
   texts: {
     'hero.title': 'مركز الفوزان لتحفيظ القرآن الكريم',
-    'hero.title.en': 'Alfwzan Center for Memorizing the Holy Quran',
-    'hero.lead' : 'بيت يجمع القلوب على كتاب الله، يرعى الناشئة بالتلاوة والحفظ والتجويد، ويغرس فيهم محبة القرآن وأخلاقه.',
-    'hero.lead.en': 'A home that gathers hearts upon the Book of Allah, nurturing youth in recitation, memorization and tajwid.',
-    'stats.students':'+250','stats.teachers':'+15','stats.years':'+12',
-    'about.title':'لمحة عنّا',
-    'about.title.en':'About us',
-    'about.paragraph1':'انطلق مركز الفوزان لتحفيظ القرآن الكريم برسالة سامية: تنشئة جيل قرآني يحمل الكتاب في صدره وعلى لسانه، ويعمل به في حياته. نقدّم برامج متدرّجة في الحفظ والتجويد لمختلف الأعمار، يشرف عليها نخبة من المعلمين المتخصصين.',
-    'about.paragraph1.en':'Alfwzan Center was founded with a noble mission: raising a Quranic generation that carries the Book in their hearts and tongues, and lives by it. We offer graduated programs in memorization and tajwid for all ages, supervised by a select group of specialized teachers.',
-    'about.paragraph2':'نهتم ببناء شخصية الطالب القرآنية من خلال مسابقات، رحلات، ولقاءات تربوية تثري الجانب الإيماني والأخلاقي، إلى جانب التركيز على الإتقان والمراجعة المستمرة.',
-    'about.paragraph2.en':'We build the Quranic character of our students through competitions, trips and educational meetings that enrich the faith and moral aspects, alongside focus on mastery and continuous review.',
-    'about.feature1':'حلقات حفظ بمستويات متعددة', 'about.feature1.en':'Multi-level memorization halaqat',
-    'about.feature2':'إجازات ومراجعة بالأسانيد', 'about.feature2.en':'Ijazat and chained review',
-    'about.feature3':'مسابقات وأنشطة تربوية', 'about.feature3.en':'Competitions and educational activities',
-    'about.feature4':'رحلات وفعاليات سنوية', 'about.feature4.en':'Annual trips and events',
-    'register.title':'سجّل في حلقات الفوزان', 'register.title.en':'Register in Alfwzan Halaqat',
-    'register.text':'يسرّنا انضمامك إلى أسرة المركز. اضغط على الزر التالي لفتح نموذج التسجيل وملء بياناتك.',
-    'register.text.en':'We welcome you to the family of the center. Click the button below to open the registration form.',
-    'register.url':'#',
-    'achievements.title':'إنجازاتنا وتكريماتنا', 'achievements.title.en':'Our achievements and honors',
-    'achievements.lead':'صور للطلاب المثاليين، الشهادات، وفعاليات المسابقات.',
-    'achievements.lead.en':'Photos of model students, certificates, and competition events.',
-    'activities.title':'أنشطة المركز', 'activities.title.en':'Center activities',
-    'activities.lead':'تابع الأنشطة الحالية والقادمة، مع عداد تنازلي لكل نشاط قادم.',
-    'activities.lead.en':'Follow current and upcoming activities, with a countdown for each upcoming event.',
-    'students.title':'بحث الطلاب', 'students.title.en':'Student lookup',
-    'students.lead':'يمكن لولي الأمر البحث عن ابنه برقم تسلسلي أو بالاسم أو باسم الحلقة لمعرفة الحضور وتقدير الحفظ.',
-    'students.lead.en':'Parents can search by serial, student name, or halaqa name to view attendance and memorization grade.',
-    'footer.about':'رسالتنا أن نكون صحبة قرآنية تعين على الحفظ والعمل بكتاب الله.',
-    'footer.about.en':'Our mission is to be a Quranic companionship that helps in memorizing and acting upon the Book of Allah.',
-    'footer.contact':'قريبا', 'footer.contact.en':'Coming soon',
-    'footer.copyright':'© مركز الفوزان لتحفيظ القرآن الكريم — جميع الحقوق محفوظة',
-    'footer.copyright.en':'© Alfwzan Center for Memorizing the Holy Quran — All rights reserved'
+    'hero.lead': 'بيت يجمع القلوب على كتاب الله، يرعى الناشئة بالتلاوة والحفظ والتجويد.',
+    'stats.students': '+250',
+    'stats.teachers': '+15',
+    'stats.years': '+12',
+    'about.title': 'لمحة عنّا',
+    'about.paragraph1': 'مركز الفوزان مركز قرآني يُعنى بتحفيظ كتاب الله العزيز.',
+    'about.paragraph2': 'نقدم حلقات لمختلف المراحل (ابتدائي، متوسط، ثانوي).',
+    'about.feature1': 'حلقات على يد معلمين مجازين',
+    'about.feature2': 'متابعة أسبوعية للحضور والحفظ',
+    'about.feature3': 'مسابقات وتكريم للطلاب المتميزين',
+    'about.feature4': 'بيئة آمنة ومحفزة للتعلم',
+    'register.title': 'سجّل في حلقات الفوزان',
+    'register.text': 'يسرّنا انضمامك إلى أسرة المركز.'
   },
   aboutMedia: [],
   achievements: [],
   activities: [],
-  halaqat: [],
-  students: [],
-  attendance: {}
+  halaqat: _BUNDLED.halaqat ? JSON.parse(JSON.stringify(_BUNDLED.halaqat)) : [],
+  students: _BUNDLED.students ? JSON.parse(JSON.stringify(_BUNDLED.students)) : []
 };
 
-function loadStore(){
-  try{
-    const raw = localStorage.getItem(STORE_KEY);
-    if(!raw) return structuredClone(DEFAULT_DATA);
-    return Object.assign(structuredClone(DEFAULT_DATA), JSON.parse(raw));
-  }catch(e){ return structuredClone(DEFAULT_DATA) }
-}
-function saveStore(data){
-  // strip any legacy base64 src to keep localStorage small
-  const clone = JSON.parse(JSON.stringify(data));
-  ['aboutMedia','achievements'].forEach(k=>{
-    (clone[k]||[]).forEach(m=>{ if(typeof m.src==='string' && m.src.startsWith('data:')) delete m.src; });
-  });
-  try{
-    localStorage.setItem(STORE_KEY, JSON.stringify(clone));
-  }catch(e){
-    console.error('saveStore failed', e);
-    toast('تعذّر الحفظ — مساحة المتصفح ممتلئة');
-  }
-}
-let DATA = loadStore();
-
-/* Auth */
-function getAuth(){ try{ return JSON.parse(sessionStorage.getItem(AUTH_KEY)||'null') }catch(e){return null} }
-function setAuth(role){
-  sessionStorage.setItem(AUTH_KEY, JSON.stringify({role, t:Date.now()}));
-  if(role === 'admin') localStorage.setItem('alfwzan_admin_device','1');
-}
-function logout(){ sessionStorage.removeItem(AUTH_KEY); location.href='index.html' }
-function isAdmin(){ return getAuth()?.role === 'admin' }
-function isTeacher(){ return getAuth()?.role === 'teacher' }
-function isAdminDevice(){ return localStorage.getItem('alfwzan_admin_device')==='1' }
-
-/* ===== IndexedDB for media blobs ===== */
-const IDB_NAME = 'alfwzan_media_v1';
-function openIdb(){
-  return new Promise((res,rej)=>{
-    const req = indexedDB.open(IDB_NAME, 1);
-    req.onupgradeneeded = (e)=>{
-      const db = e.target.result;
-      if(!db.objectStoreNames.contains('media')) db.createObjectStore('media',{keyPath:'id'});
-    };
-    req.onsuccess = ()=>res(req.result);
-    req.onerror = ()=>rej(req.error);
-  });
-}
-async function idbPut(id, blob){
-  const db = await openIdb();
-  return new Promise((res,rej)=>{
-    const tx = db.transaction('media','readwrite');
-    tx.objectStore('media').put({id, blob});
-    tx.oncomplete = ()=>res();
-    tx.onerror = ()=>rej(tx.error);
-  });
-}
-async function idbGet(id){
-  const db = await openIdb();
-  return new Promise((res,rej)=>{
-    const tx = db.transaction('media','readonly');
-    const req = tx.objectStore('media').get(id);
-    req.onsuccess = ()=>res(req.result?.blob || null);
-    req.onerror = ()=>rej(req.error);
-  });
-}
-async function idbDelete(id){
-  const db = await openIdb();
-  return new Promise((res)=>{
-    const tx = db.transaction('media','readwrite');
-    tx.objectStore('media').delete(id);
-    tx.oncomplete = ()=>res();
-    tx.onerror = ()=>res();
-  });
-}
-async function mediaUrl(item){
-  if(item.src) return item.src;             // published URL
-  const blob = await idbGet(item.id);       // local blob
-  if(blob) return URL.createObjectURL(blob);
-  return null;
-}
-
-/* ===== GitHub publish ===== */
-function getGh(){ try{ return JSON.parse(localStorage.getItem(GH_KEY)||'null') }catch(e){return null} }
-function setGh(c){ localStorage.setItem(GH_KEY, JSON.stringify(c)) }
-function clearGh(){ localStorage.removeItem(GH_KEY) }
-
-/* Pending GitHub file deletions (for items removed by admin after publishing) */
-function getPending(){ try{ return JSON.parse(localStorage.getItem(PENDING_KEY)||'[]') }catch(e){return []} }
-function addPendingDelete(path){
-  if(!path) return;
-  const p = getPending();
-  if(!p.includes(path)){ p.push(path); localStorage.setItem(PENDING_KEY, JSON.stringify(p)); }
-}
-function clearPending(){ localStorage.removeItem(PENDING_KEY) }
-
-async function ghGetSha(cfg, path){
-  const url = `https://api.github.com/repos/${encodeURIComponent(cfg.user)}/${encodeURIComponent(cfg.repo)}/contents/${path}?ref=${encodeURIComponent(cfg.branch||'main')}`;
-  const r = await fetch(url, {headers:{Authorization:`token ${cfg.pat}`,Accept:'application/vnd.github+json'}});
-  if(r.status===404) return null;
-  if(!r.ok) throw new Error(`GET ${path}: ${r.status} ${(await r.text()).slice(0,160)}`);
-  const j = await r.json();
-  return j.sha;
-}
-function blobToBase64(blob){
-  return new Promise((res,rej)=>{
-    const r = new FileReader();
-    r.onload = ()=>{ const s = r.result; const i = s.indexOf(','); res(i>=0?s.slice(i+1):s); };
-    r.onerror = rej;
-    r.readAsDataURL(blob);
-  });
-}
-function utf8ToB64(s){ return btoa(unescape(encodeURIComponent(s))); }
-
-async function ghPutFile(cfg, path, base64Content, message){
-  const url = `https://api.github.com/repos/${encodeURIComponent(cfg.user)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
-  const sha = await ghGetSha(cfg, path);
-  const body = {message: message||('update '+path), content: base64Content, branch: cfg.branch||'main'};
-  if(sha) body.sha = sha;
-  const r = await fetch(url, {
-    method:'PUT',
-    headers:{Authorization:`token ${cfg.pat}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},
-    body: JSON.stringify(body)
-  });
-  if(!r.ok) throw new Error(`PUT ${path}: ${r.status} ${(await r.text()).slice(0,200)}`);
-  return r.json();
-}
-
-async function ghDeleteFile(cfg, path){
-  const sha = await ghGetSha(cfg, path);
-  if(!sha) return; // already gone
-  const url = `https://api.github.com/repos/${encodeURIComponent(cfg.user)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
-  const r = await fetch(url, {
-    method:'DELETE',
-    headers:{Authorization:`token ${cfg.pat}`,Accept:'application/vnd.github+json','Content-Type':'application/json'},
-    body: JSON.stringify({message:`delete ${path}`, sha, branch:cfg.branch||'main'})
-  });
-  if(!r.ok && r.status !== 404 && r.status !== 422){
-    throw new Error(`DELETE ${path}: ${r.status} ${(await r.text()).slice(0,200)}`);
-  }
-}
-
-async function publishToGitHub(onProgress){
-  const cfg = getGh();
-  if(!cfg || !cfg.user || !cfg.repo || !cfg.pat) throw new Error('أدخل إعدادات النشر أولا');
-
-  // Step 0: delete any pending removed files from repo
-  const pending = getPending();
-  for(let i=0;i<pending.length;i++){
-    onProgress?.(`حذف ملفات قديمة ${i+1}/${pending.length}...`);
-    try{ await ghDeleteFile(cfg, pending[i]) }catch(e){ console.warn('delete failed', pending[i], e) }
-  }
-  clearPending();
-
-  // Step 1: upload media files that don't have a src yet
-  const items = [...DATA.aboutMedia, ...DATA.achievements];
-  const need = items.filter(m=>!m.src);
-  let i = 0;
-  for(const m of need){
-    i++;
-    onProgress?.(`رفع الوسائط ${i}/${need.length}...`);
-    const blob = await idbGet(m.id);
-    if(!blob){ continue; }
-    const ext = m.ext || (m.type==='video'?'mp4':'jpg');
-    const path = `media/${m.id}.${ext}`;
-    const b64 = await blobToBase64(blob);
-    await ghPutFile(cfg, path, b64, `add media ${m.id}`);
-    m.src = path;
-    saveStore(DATA);
-  }
-
-  // Step 2: upload site.json
-  onProgress?.('رفع ملف البيانات site.json...');
-  const json = JSON.stringify(DATA, null, 2);
-  await ghPutFile(cfg, 'data/site.json', utf8ToB64(json), 'update site data');
-  onProgress?.('تم النشر بنجاح');
-}
-
-/* Pull latest data/site.json from same origin (for visitors / teachers) */
-async function tryLoadRemote(){
-  // Admin device — local is the source of truth, never auto-override.
-  if(isAdminDevice()) return;
-  try{
-    const r = await fetch('data/site.json?ts='+Date.now(), {cache:'no-store'});
-    if(!r.ok) return;
-    const remote = await r.json();
-    if(!remote || typeof remote !== 'object') return;
-    const hasLocal = !!localStorage.getItem(STORE_KEY);
-    if(!hasLocal){
-      // Fresh visitor / teacher: load remote into memory only (do not write localStorage)
-      DATA = Object.assign(structuredClone(DEFAULT_DATA), remote);
-    } else {
-      // Returning teacher (has local attendance): merge remote admin-authored fields,
-      // keep their local attendance data.
-      const merged = Object.assign(structuredClone(DEFAULT_DATA), remote);
-      merged.attendance = DATA.attendance || {};
-      DATA = merged;
+// ---- Data store ----
+const Store = {
+  data: null,
+  async load() {
+    // 1) Try localStorage (admin edits saved here)
+    const local = localStorage.getItem(STORAGE_KEY);
+    if (local) {
+      try {
+        this.data = JSON.parse(local);
+        this._merge();
+        return this.data;
+      } catch (e) { /* fall through */ }
     }
-    sessionStorage.setItem(REMOTE_FLAG,'1');
-  }catch(e){ /* ignore */ }
+    // 2) Try fetching data/site.json (deployed default)
+    try {
+      const res = await fetch('data/site.json', { cache: 'no-store' });
+      if (res.ok) {
+        this.data = await res.json();
+        this._merge();
+        // Inject bundled halaqat/students if site.json lacks them
+        if ((!this.data.halaqat || !this.data.halaqat.length) && _BUNDLED.halaqat) {
+          this.data.halaqat = JSON.parse(JSON.stringify(_BUNDLED.halaqat));
+        }
+        if ((!this.data.students || !this.data.students.length) && _BUNDLED.students) {
+          this.data.students = JSON.parse(JSON.stringify(_BUNDLED.students));
+        }
+        return this.data;
+      }
+    } catch (e) { /* fall through */ }
+    // 3) Default (with bundled halaqat/students embedded)
+    this.data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    return this.data;
+  },
+  _merge() {
+    // Ensure all keys exist
+    for (const k of Object.keys(DEFAULT_DATA)) {
+      if (this.data[k] === undefined) this.data[k] = JSON.parse(JSON.stringify(DEFAULT_DATA[k]));
+    }
+    this.data.site = Object.assign({}, DEFAULT_DATA.site, this.data.site || {});
+    this.data.texts = Object.assign({}, DEFAULT_DATA.texts, this.data.texts || {});
+    // Auto-inject bundled halaqat/students when local arrays are empty (or absent)
+    if ((!Array.isArray(this.data.halaqat) || this.data.halaqat.length === 0) && _BUNDLED.halaqat && _BUNDLED.halaqat.length) {
+      this.data.halaqat = JSON.parse(JSON.stringify(_BUNDLED.halaqat));
+    }
+    if ((!Array.isArray(this.data.students) || this.data.students.length === 0) && _BUNDLED.students && _BUNDLED.students.length) {
+      this.data.students = JSON.parse(JSON.stringify(_BUNDLED.students));
+    }
+  },
+  save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
+  },
+  reset() {
+    localStorage.removeItem(STORAGE_KEY);
+  }
+};
+
+// ---- Session / Auth ----
+const Auth = {
+  ACCOUNTS: {
+    'alfwzan@admin': { password: 'Alfwzan1900', role: 'admin' },
+    'alfwzan@msh':   { password: 'Alfwzan1999', role: 'sheikh' }
+  },
+  login(user, pass) {
+    const acc = this.ACCOUNTS[user.trim()];
+    if (!acc || acc.password !== pass) return null;
+    const session = { user: user.trim(), role: acc.role, ts: Date.now() };
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    return session;
+  },
+  current() {
+    const s = sessionStorage.getItem(SESSION_KEY);
+    return s ? JSON.parse(s) : null;
+  },
+  logout() { sessionStorage.removeItem(SESSION_KEY); }
+};
+
+// ---- Header / Footer ----
+function pageName() {
+  const p = location.pathname.split('/').pop() || 'index.html';
+  return p.toLowerCase();
 }
 
-/* ===== Header / footer ===== */
-function buildHeader(active){
-  const html = `
-  <div class="bg-watermark" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="container nav">
-      <a href="index.html" class="brand" data-testid="brand-link">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="pectirs/alfwzan.jpeg" alt="" onerror="this.parentElement.classList.add('no-logo'); this.remove();" />
-          <span class="brand-fallback"></span>
-        </span>
-        <span class="brand-text"><strong>${getLang()==='en'?'Alfwzan':'الفوزان'}</strong><em>${getLang()==='en'?'Quran Memorization':'لتحفيظ القرآن الكريم'}</em></span>
-      </a>
-      <nav class="primary-nav" id="primaryNav" data-testid="primary-nav">
-        <a href="index.html" class="nav-link ${active==='home'?'active':''}" data-testid="nav-home">${t('nav_home')}</a>
-        <a href="page1.html" class="nav-link ${active==='ach'?'active':''}" data-testid="nav-achievements">${t('nav_ach')}</a>
-        <a href="page2.html" class="nav-link ${active==='act'?'active':''}" data-testid="nav-activities">${t('nav_act')}</a>
-        <a href="page3.html" class="nav-link ${active==='stu'?'active':''}" data-testid="nav-students">${t('nav_stu')}</a>
-        <a href="admin.html" class="nav-link nav-admin" data-testid="nav-admin">${t('nav_admin')}</a>
-        <button class="lang-switch" id="langSwitch" data-testid="lang-switch" title="EN / AR">${t('lang_switch')}</button>
-      </nav>
-      <button class="menu-toggle" aria-label="القائمة" data-testid="menu-toggle" onclick="document.getElementById('primaryNav').classList.toggle('open')">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>`;
-  document.getElementById('headerSlot').innerHTML = html;
-  document.getElementById('langSwitch').onclick = ()=> setLang(getLang()==='ar'?'en':'ar');
-}
-function buildFooter(){
-  const html = `
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="brand brand-footer">
-          <span class="brand-mark" aria-hidden="true">
-            <img src="pectirs/alfwzan.jpeg" alt="" onerror="this.parentElement.classList.add('no-logo'); this.remove();" />
-            <span class="brand-fallback"></span>
+function renderHeader() {
+  const slot = document.getElementById('headerSlot');
+  if (!slot) return;
+  const cur = pageName();
+  const name = Store.data?.site?.name || 'مركز الفوزان';
+  const logo = Store.data?.site?.logo || '';
+  const logoHtml = logo
+    ? `<img src="${escapeHtml(logo)}" alt="logo"/>`
+    : 'ف';
+  slot.innerHTML = `
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="index.html" class="brand" data-testid="brand">
+          <span class="brand-logo">${logoHtml}</span>
+          <span class="brand-text">
+            <span class="brand-title">${escapeHtml(name)}</span>
+            <span class="brand-sub" data-i18n="brand.sub">${t('brand.sub')}</span>
           </span>
-          <span class="brand-text"><strong>${getLang()==='en'?'Alfwzan':'الفوزان'}</strong><em>${getLang()==='en'?'Quran Memorization':'لتحفيظ القرآن'}</em></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+        <nav class="nav" id="mainNav">
+          <a href="index.html"  class="${cur==='index.html'||cur===''?'active':''}" data-testid="nav-home" data-i18n="nav.home">${t('nav.home')}</a>
+          <a href="page1.html"  class="${cur==='page1.html'?'active':''}" data-testid="nav-ach" data-i18n="nav.ach">${t('nav.ach')}</a>
+          <a href="page2.html"  class="${cur==='page2.html'?'active':''}" data-testid="nav-act" data-i18n="nav.act">${t('nav.act')}</a>
+          <a href="page3.html"  class="${cur==='page3.html'?'active':''}" data-testid="nav-search" data-i18n="nav.search">${t('nav.search')}</a>
+          <a href="sheikh.html" class="${cur==='sheikh.html'?'active':''}" data-testid="nav-sheikh">تسجيل التحضير</a>
+          <a href="admin.html"  class="nav-login ${cur==='admin.html'?'active':''}" data-testid="nav-admin" data-i18n="nav.admin">${t('nav.admin')}</a>
+          <button type="button" id="langToggle" class="lang-toggle" data-testid="lang-toggle">${t('lang.switch')}</button>
+        </nav>
+      </div>
+    </header>
+  `;
+  const tgl = document.getElementById('menuToggle');
+  const nav = document.getElementById('mainNav');
+  if (tgl && nav) tgl.addEventListener('click', () => nav.classList.toggle('open'));
+  const lt = document.getElementById('langToggle');
+  if (lt) lt.addEventListener('click', () => I18N.toggle());
+}
+
+function renderFooter() {
+  const slot = document.getElementById('footerSlot');
+  if (!slot) return;
+  const year = new Date().getFullYear();
+  const name = Store.data?.site?.name || 'مركز الفوزان';
+  slot.innerHTML = `
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>${escapeHtml(name)}</h4>
+            <p data-i18n="footer.about">${t('footer.about')}</p>
+            <p style="font-family:'Amiri',serif;color:#fff5d8;margin-top:10px">«وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ»</p>
+          </div>
+          <div>
+            <h4 data-i18n="footer.links">${t('footer.links')}</h4>
+            <ul>
+              <li><a href="index.html" data-i18n="nav.home">${t('nav.home')}</a></li>
+              <li><a href="page1.html" data-i18n="nav.ach">${t('nav.ach')}</a></li>
+              <li><a href="page2.html" data-i18n="nav.act">${t('nav.act')}</a></li>
+              <li><a href="page3.html" data-i18n="nav.search">${t('nav.search')}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 data-i18n="footer.mgmt">${t('footer.mgmt')}</h4>
+            <ul>
+              <li><a href="admin.html" data-i18n="nav.admin">${t('nav.admin')}</a></li>
+            </ul>
+          </div>
         </div>
-        <p class="muted" data-edit="footer.about">${escapeHTML(tx('footer.about'))}</p>
+        <div class="footer-bottom">© ${year} ${escapeHtml(name)} — <span data-i18n="footer.copyright">${t('footer.copyright')}</span></div>
       </div>
-      <div>
-        <h4>${t('quick_links')}</h4>
-        <ul class="footer-links">
-          <li><a href="index.html">${t('nav_home')}</a></li>
-          <li><a href="page1.html">${t('nav_ach')}</a></li>
-          <li><a href="page2.html">${t('nav_act')}</a></li>
-          <li><a href="page3.html">${t('nav_stu')}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>${t('contact')}</h4>
-        <p class="muted" data-edit="footer.contact">${escapeHTML(tx('footer.contact'))}</p>
-      </div>
-    </div>
-    <div class="footer-bottom"><span data-edit="footer.copyright">${escapeHTML(tx('footer.copyright'))}</span></div>
-  </footer>`;
-  document.getElementById('footerSlot').innerHTML = html;
+    </footer>
+  `;
 }
 
-function applyTexts(){
-  document.querySelectorAll('[data-edit]').forEach(el=>{
-    const key = el.getAttribute('data-edit');
-    if(key === 'register.url') return;
-    const v = tx(key);
-    if(v) el.textContent = v;
-  });
-  // i18n static labels: any element with data-i18n="key"
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const key = el.getAttribute('data-i18n');
-    el.textContent = t(key);
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
-    el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
-  });
-  const link = document.getElementById('registerLink');
-  if(link){
-    link.textContent = t('register_open');
-    if(DATA.texts['register.url']) link.href = DATA.texts['register.url'];
-  }
-}
-
-function enableEditModeIfAdmin(){
-  if(!isAdmin()) return;
-  document.body.classList.add('editing');
-  document.querySelectorAll('[data-edit]').forEach(el=>{
-    el.addEventListener('click', (e)=>{
-      e.preventDefault();
-      const key = el.getAttribute('data-edit');
-      const cur = DATA.texts[key] || el.textContent.trim();
-      const v = prompt('تعديل النص:', cur);
-      if(v === null) return;
-      DATA.texts[key] = v;
-      saveStore(DATA);
-      applyTexts();
-      toast('تم الحفظ');
-    });
-  });
-}
-
-/* Lightbox */
-function ensureLightbox(){
-  if(document.getElementById('lb')) return;
-  const lb = document.createElement('div');
-  lb.id='lb'; lb.className='lb'; lb.setAttribute('data-testid','lightbox');
-  lb.innerHTML = `<button class="lb-close" data-testid="lb-close" aria-label="إغلاق">×</button><div id="lbBody"></div>`;
-  document.body.appendChild(lb);
-  const close = ()=>{
-    const body = document.getElementById('lbBody');
-    body.querySelectorAll('video').forEach(v=>{ try{ v.pause() }catch(e){} });
-    body.innerHTML = '';
-    lb.classList.remove('open');
-  };
-  lb.addEventListener('click',(e)=>{ if(e.target===lb || e.target.classList.contains('lb-close')) close() });
-  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && lb.classList.contains('open')) close() });
-}
-function openLightbox(node){
-  ensureLightbox();
-  const body = document.getElementById('lbBody');
-  body.innerHTML='';
-  body.appendChild(node);
-  document.getElementById('lb').classList.add('open');
-}
-
-/* Open image or video in lightbox with caption */
-function openMediaLightbox(type, url, caption){
-  ensureLightbox();
-  const body = document.getElementById('lbBody');
-  body.innerHTML = '';
-  let el;
-  if(type === 'video'){
-    el = document.createElement('video');
-    el.src = url; el.controls = true; el.autoplay = true; el.playsInline = true;
+// ---- Lightbox ----
+function openLightbox(item) {
+  const lb = document.getElementById('lightbox');
+  const inner = document.getElementById('lightboxInner');
+  if (!lb || !inner) return;
+  let body = '';
+  if (item.type === 'video') {
+    if (item.src.startsWith('data:')) {
+      body = `<video src="${item.src}" controls autoplay></video>`;
+    } else if (item.src.includes('youtube.com') || item.src.includes('youtu.be')) {
+      const id = ytId(item.src);
+      body = `<iframe width="800" height="450" src="https://www.youtube.com/embed/${id}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    } else {
+      body = `<video src="${item.src}" controls autoplay></video>`;
+    }
   } else {
-    el = document.createElement('img');
-    el.src = url; el.alt = caption||'';
+    body = `<img src="${item.src}" alt="${escapeHtml(item.caption||'')}"/>`;
   }
-  body.appendChild(el);
-  if(caption){
-    const cap = document.createElement('div');
-    cap.className = 'lb-caption';
-    cap.textContent = caption;
-    body.appendChild(cap);
-  }
-  document.getElementById('lb').classList.add('open');
+  if (item.caption) body += `<div class="lb-caption">${escapeHtml(item.caption)}</div>`;
+  inner.innerHTML = body;
+  lb.classList.add('open');
+}
+function closeLightbox() {
+  const lb = document.getElementById('lightbox');
+  const inner = document.getElementById('lightboxInner');
+  if (!lb) return;
+  lb.classList.remove('open');
+  if (inner) inner.innerHTML = '';
+}
+function setupLightbox() {
+  const lb = document.getElementById('lightbox');
+  const closeBtn = document.getElementById('lightboxClose');
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+  if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 }
 
-/* Floating expand button overlay for media tiles */
-function buildExpandBtn(item, url){
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'expand-btn';
-  btn.setAttribute('data-testid','expand-btn');
-  btn.title = 'تكبير';
-  btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
-  btn.addEventListener('click', (e)=>{
-    e.stopPropagation();
-    openMediaLightbox(item.type === 'video' ? 'video' : 'image', url, item.caption || item.title || '');
+function ytId(url) {
+  const m = url.match(/(?:youtube\.com\/.*[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([^?&]+)/);
+  return m ? m[1] : '';
+}
+
+// ---- Text binding ----
+function applyTexts() {
+  if (!Store.data) return;
+  document.querySelectorAll('[data-edit]').forEach(el => {
+    const key = el.getAttribute('data-edit');
+    const val = Store.data.texts[key];
+    if (val !== undefined && val !== null && val !== '') el.textContent = val;
   });
-  return btn;
+  const reg = document.getElementById('registerLink');
+  if (reg && Store.data.site.registerUrl) reg.href = Store.data.site.registerUrl;
 }
 
-/* Toast */
-function toast(msg){
-  let t = document.getElementById('toast');
-  if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t) }
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200);
+// ---- Utilities ----
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-function showOverlay(msg){
-  let o = document.getElementById('busyOverlay');
-  if(!o){
-    o = document.createElement('div'); o.id='busyOverlay'; o.className='busy';
-    o.innerHTML='<div class="busy-card"><div class="spinner"></div><p id="busyMsg"></p></div>';
-    document.body.appendChild(o);
-  }
-  document.getElementById('busyMsg').textContent = msg||'يرجى الانتظار...';
-  o.classList.add('show');
+function uid() { return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+function formatDateTime(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' });
 }
-function hideOverlay(){ document.getElementById('busyOverlay')?.classList.remove('show') }
-
-/* Helpers */
-function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4) }
-function escapeHTML(s){ return (s??'').toString().replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])) }
-function fmtDateTime(iso){
-  if(!iso) return '';
-  try{ return new Date(iso).toLocaleString('ar-EG',{dateStyle:'medium', timeStyle:'short'}) }catch(e){ return iso }
-}
-function fileExt(file){
-  const n = file.name||'';
-  const i = n.lastIndexOf('.');
-  if(i>=0) return n.slice(i+1).toLowerCase();
-  if(file.type.startsWith('image/')) return file.type.split('/')[1];
-  if(file.type.startsWith('video/')) return file.type.split('/')[1];
-  return 'bin';
+function downloadJSON(name, data) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-/* Init common (async to allow remote pull) */
-async function initCommon(active){
-  applyDirection();
-  buildHeader(active);
-  await tryLoadRemote();
-  buildFooter();
-  ensureLightbox();
+// Resize image file to dataURL (max width 1400px, JPEG quality 0.82)
+function fileToImageDataURL(file, maxW = 1400, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(cv.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+function fileToDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+// ---- Bootstrap (called from each page) ----
+async function bootCommon() {
+  I18N.set(I18N.current); // apply dir/lang
+  await Store.load();
+  renderHeader();
+  renderFooter();
+  setupLightbox();
+  applyI18n();
   applyTexts();
-  enableEditModeIfAdmin();
 }
+
+window.Store = Store;
+window.Auth = Auth;
+window.I18N = I18N;
+window.t = t;
+window.applyI18n = applyI18n;
+window.formatGregorian = formatGregorian;
+window.formatHijri = formatHijri;
+window.dualDate = dualDate;
+window.bootCommon = bootCommon;
+window.applyTexts = applyTexts;
+window.openLightbox = openLightbox;
+window.escapeHtml = escapeHtml;
+window.uid = uid;
+window.formatDateTime = formatDateTime;
+window.downloadJSON = downloadJSON;
+window.fileToImageDataURL = fileToImageDataURL;
+window.fileToDataURL = fileToDataURL;

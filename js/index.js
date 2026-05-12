@@ -1,35 +1,44 @@
-/* index page */
-document.addEventListener('DOMContentLoaded', async ()=>{
-  await initCommon('home');
+/* index.js — home page */
+(async function () {
+  await bootCommon();
   renderAboutGallery();
-});
+})();
 
-async function renderAboutGallery(){
-  const wrap = document.getElementById('aboutGallery');
-  if(!wrap) return;
-  if(!DATA.aboutMedia.length){
-    wrap.innerHTML = '<div class="empty" data-testid="about-empty">لم تُضف صور أو فيديوهات بعد. يستطيع المشرف إضافتها من لوحة التحكم.</div>';
+function renderAboutGallery() {
+  const grid = document.getElementById('aboutGallery');
+  if (!grid) return;
+  const items = Store.data.aboutMedia || [];
+  if (!items.length) {
+    grid.innerHTML = `<div class="gallery-empty">يضيف المشرف هنا صور وفيديوهات تعريفية بالمركز.</div>`;
     return;
   }
-  wrap.innerHTML = '';
-  for(const m of DATA.aboutMedia){
-    const url = await mediaUrl(m);
-    if(!url) continue;
-    const tile = document.createElement('div');
-    tile.className = 'media-tile-wrap';
-    tile.setAttribute('data-testid','about-media');
-    if(m.type==='image'){
-      const img = document.createElement('img');
-      img.src = url; img.alt = m.caption||''; img.loading='lazy';
-      img.addEventListener('click', ()=> openMediaLightbox('image', url, m.caption));
-      tile.appendChild(img);
+  grid.innerHTML = items.map((m, i) => {
+    const isVideo = m.type === 'video';
+    const isYT = isVideo && (m.src.includes('youtube.com') || m.src.includes('youtu.be'));
+    let media;
+    if (isVideo) {
+      if (isYT) {
+        media = `<img src="https://img.youtube.com/vi/${ytGet(m.src)}/hqdefault.jpg" alt=""/><div class="play-overlay">▶</div>`;
+      } else {
+        media = `<video src="${escapeHtml(m.src)}" muted></video><div class="play-overlay">▶</div>`;
+      }
     } else {
-      const v = document.createElement('video');
-      v.src = url; v.controls = true; v.preload='metadata';
-      tile.appendChild(v);
+      media = `<img src="${escapeHtml(m.src)}" alt="${escapeHtml(m.caption||'')}"/>`;
     }
-    tile.appendChild(buildExpandBtn(m, url));
-    wrap.appendChild(tile);
-  }
+    return `<div class="media-item" data-testid="about-media-${i}" data-i="${i}">
+      ${media}
+      ${m.caption ? `<div class="caption">${escapeHtml(m.caption)}</div>` : ''}
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.media-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const i = +el.dataset.i;
+      openLightbox(items[i]);
+    });
+  });
 }
 
+function ytGet(url) {
+  const m = url.match(/(?:youtube\.com\/.*[?&]v=|youtu\.be\/|youtube\.com\/embed\/)([^?&]+)/);
+  return m ? m[1] : '';
+}
