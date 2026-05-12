@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "مركز الفوزان",
-    "logo": "data:image/jpeg;base64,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",
+    "logo": "",
     "registerUrl": "https://docs.google.com/forms/d/e/your-form-id/viewform"
   },
   "texts": {
@@ -24,1666 +24,216 @@
   "achievements": [],
   "activities": [],
   "halaqat": [
-    {
-      "id": "h01",
-      "name": "حلقة الإمام الإتقان",
-      "level": "ثانوي",
-      "targetGrade": "ثانوي",
-      "sheikh": ""
-    },
-    {
-      "id": "h02",
-      "name": "الحلقة الرائدة",
-      "level": "ثانوي",
-      "targetGrade": "ثانوي",
-      "sheikh": ""
-    },
-    {
-      "id": "h03",
-      "name": "حلقة الإمام ابن تيمية",
-      "level": "ثانوي",
-      "targetGrade": "الثانوي",
-      "sheikh": ""
-    },
-    {
-      "id": "h04",
-      "name": "حلقة الإمام أبي حنيفة",
-      "level": "ثانوي",
-      "targetGrade": "الثانوي",
-      "sheikh": ""
-    },
-    {
-      "id": "h05",
-      "name": "حلقة الإمام أحمد بن حنبل",
-      "level": "متوسط",
-      "targetGrade": "الثالث المتوسط",
-      "sheikh": ""
-    },
-    {
-      "id": "h06",
-      "name": "حلقة الإمام علي ابن المديني",
-      "level": "متوسط",
-      "targetGrade": "الثاني المتوسط",
-      "sheikh": ""
-    },
-    {
-      "id": "h07",
-      "name": "حلقة الإمام الشافعي",
-      "level": "متوسط",
-      "targetGrade": "الأول المتوسط",
-      "sheikh": ""
-    },
-    {
-      "id": "h08",
-      "name": "حلقة الإمام البخاري",
-      "level": "متوسط",
-      "targetGrade": "",
-      "sheikh": "يوسف بشارة"
-    },
-    {
-      "id": "h09",
-      "name": "حلقة الإمام الترمذي",
-      "level": "ابتدائي",
-      "targetGrade": "السادس الابتدائي",
-      "sheikh": ""
-    },
-    {
-      "id": "h10",
-      "name": "حلقة الإمام الشعبي",
-      "level": "ابتدائي",
-      "targetGrade": "الخامس الابتدائي",
-      "sheikh": ""
-    },
-    {
-      "id": "h11",
-      "name": "حلقة الإمام أبو داوود",
-      "level": "ابتدائي",
-      "targetGrade": "الرابع الابتدائي",
-      "sheikh": ""
-    },
-    {
-      "id": "h12",
-      "name": "حلقة الإمام ابن القيم",
-      "level": "ابتدائي",
-      "targetGrade": "الثالث الابتدائي",
-      "sheikh": ""
-    },
-    {
-      "id": "h13",
-      "name": "حلقة الإمام النسائي",
-      "level": "ابتدائي",
-      "targetGrade": "الأول والثاني الابتدائي",
-      "sheikh": ""
-    }
+    {"id":"h01","name":"حلقة الإمام الإتقان","level":"ثانوي","targetGrade":"ثانوي","sheikh":""},
+    {"id":"h02","name":"الحلقة الرائدة","level":"ثانوي","targetGrade":"ثانوي","sheikh":""},
+    {"id":"h03","name":"حلقة الإمام ابن تيمية","level":"ثانوي","targetGrade":"الثانوي","sheikh":""},
+    {"id":"h04","name":"حلقة الإمام أبي حنيفة","level":"ثانوي","targetGrade":"الثانوي","sheikh":""},
+    {"id":"h05","name":"حلقة الإمام أحمد بن حنبل","level":"متوسط","targetGrade":"الثالث المتوسط","sheikh":""},
+    {"id":"h06","name":"حلقة الإمام علي ابن المديني","level":"متوسط","targetGrade":"الثاني المتوسط","sheikh":""},
+    {"id":"h07","name":"حلقة الإمام الشافعي","level":"متوسط","targetGrade":"الأول المتوسط","sheikh":""},
+    {"id":"h08","name":"حلقة الإمام البخاري","level":"ابتدائي","targetGrade":"السادس الابتدائي","sheikh":""},
+    {"id":"h09","name":"حلقة الإمام الترمذي","level":"ابتدائي","targetGrade":"الخامس الابتدائي","sheikh":""},
+    {"id":"h10","name":"حلقة الإمام الشعبي","level":"ابتدائي","targetGrade":"الرابع الابتدائي","sheikh":""},
+    {"id":"h11","name":"حلقة الإمام أبو داوود","level":"ابتدائي","targetGrade":"الثالث الابتدائي","sheikh":""},
+    {"id":"h12","name":"حلقة الإمام ابن القيم","level":"ابتدائي","targetGrade":"الثاني الابتدائي","sheikh":""},
+    {"id":"h13","name":"حلقة الإمام النسائي","level":"ابتدائي","targetGrade":"الأول الابتدائي","sheikh":""}
   ],
   "students": [
-    {
-      "id": "s001",
-      "serial": "001",
-      "name": "أحمد عصام",
-      "halaqaId": "h01",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s002",
-      "serial": "002",
-      "name": "أحمد ضياء",
-      "halaqaId": "h01",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s003",
-      "serial": "003",
-      "name": "أحمد أسامة",
-      "halaqaId": "h01",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s004",
-      "serial": "004",
-      "name": "مهند سيد",
-      "halaqaId": "h01",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s005",
-      "serial": "005",
-      "name": "إسلام حامد",
-      "halaqaId": "h01",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s006",
-      "serial": "006",
-      "name": "عبد الرحمن با حسين",
-      "halaqaId": "h01",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s007",
-      "serial": "007",
-      "name": "يوسف مجدي شندي",
-      "halaqaId": "h01",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s008",
-      "serial": "008",
-      "name": "أحمد علي",
-      "halaqaId": "h01",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s009",
-      "serial": "009",
-      "name": "إسماعيل بسام",
-      "halaqaId": "h02",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s010",
-      "serial": "010",
-      "name": "محمد ضياء",
-      "halaqaId": "h02",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s011",
-      "serial": "011",
-      "name": "حسن بركات",
-      "halaqaId": "h02",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s012",
-      "serial": "012",
-      "name": "منصور قاسم",
-      "halaqaId": "h02",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s013",
-      "serial": "013",
-      "name": "يوسف أحمد",
-      "halaqaId": "h02",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s014",
-      "serial": "014",
-      "name": "البراء محمد عاطف",
-      "halaqaId": "h02",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s015",
-      "serial": "015",
-      "name": "عمر رمضان",
-      "halaqaId": "h02",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s016",
-      "serial": "016",
-      "name": "محمود توفيق الشعيبي",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s017",
-      "serial": "017",
-      "name": "عمرو محمد علام",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s018",
-      "serial": "018",
-      "name": "محمد حامد شعبان",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s019",
-      "serial": "019",
-      "name": "فارس علي يحيى",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s020",
-      "serial": "020",
-      "name": "يوسف سامي محمد",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s021",
-      "serial": "021",
-      "name": "عبد الله وائل شاهين",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s022",
-      "serial": "022",
-      "name": "محمد معمر",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s023",
-      "serial": "023",
-      "name": "ناصر منصور",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s024",
-      "serial": "024",
-      "name": "مؤيد جمال",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s025",
-      "serial": "025",
-      "name": "خالد وليد البعداني",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s026",
-      "serial": "026",
-      "name": "يوسف أسامة",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s027",
-      "serial": "027",
-      "name": "خالد رأفت",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s028",
-      "serial": "028",
-      "name": "عبد الله محمد الطارقي",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s029",
-      "serial": "029",
-      "name": "إسماعيل عيسى",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s030",
-      "serial": "030",
-      "name": "عمرو عصام",
-      "halaqaId": "h03",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s031",
-      "serial": "031",
-      "name": "علي محمد علي",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s032",
-      "serial": "032",
-      "name": "معاذ محمد مبروك",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s033",
-      "serial": "033",
-      "name": "فهد علي الفتح",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s034",
-      "serial": "034",
-      "name": "عمر محمد أبكر",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s035",
-      "serial": "035",
-      "name": "زياد محمد إبراهيم",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s036",
-      "serial": "036",
-      "name": "مصطفى محمد طه",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s037",
-      "serial": "037",
-      "name": "ريان صالح شوبان",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s038",
-      "serial": "038",
-      "name": "ريان لهدان",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s039",
-      "serial": "039",
-      "name": "فارس محمد عبد الرحمن",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s040",
-      "serial": "040",
-      "name": "صالح أكرم الخراز",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s041",
-      "serial": "041",
-      "name": "توفيق مطهر",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s042",
-      "serial": "042",
-      "name": "أحمد هلال اليافعي",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s043",
-      "serial": "043",
-      "name": "عبد القادر صالح",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s044",
-      "serial": "044",
-      "name": "أمين علي محمد",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s045",
-      "serial": "045",
-      "name": "إبراهيم عيسى قوري",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s046",
-      "serial": "046",
-      "name": "أسامة محمد سعد",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s047",
-      "serial": "047",
-      "name": "مجدي طارق",
-      "halaqaId": "h04",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s048",
-      "serial": "048",
-      "name": "محمد أكرم الخراز",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s049",
-      "serial": "049",
-      "name": "عمر سامي محمد",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s050",
-      "serial": "050",
-      "name": "زياد محمد محمود",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s051",
-      "serial": "051",
-      "name": "كريم حامد عامر",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s052",
-      "serial": "052",
-      "name": "عبد الرحمن محمد قاعود",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s053",
-      "serial": "053",
-      "name": "فارس عبد الله القاضي",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s054",
-      "serial": "054",
-      "name": "أحمد محمد فيصل",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s055",
-      "serial": "055",
-      "name": "أنس القاضي",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s056",
-      "serial": "056",
-      "name": "مساعد قاسم الصهولي",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s057",
-      "serial": "057",
-      "name": "مشعل عبد القادر حدير",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s058",
-      "serial": "058",
-      "name": "إبراهيم النمر",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s059",
-      "serial": "059",
-      "name": "عبد الملك حسين",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s060",
-      "serial": "060",
-      "name": "صادق عبد القادر حدير",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s061",
-      "serial": "061",
-      "name": "سامح أسامة",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s062",
-      "serial": "062",
-      "name": "أسامة عبد الله راجح",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s063",
-      "serial": "063",
-      "name": "يزن عمر يوسف",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s064",
-      "serial": "064",
-      "name": "نهاد عمر الأهدل",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s065",
-      "serial": "065",
-      "name": "محمد علي",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s066",
-      "serial": "066",
-      "name": "عبد العزيز هدير",
-      "halaqaId": "h05",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s067",
-      "serial": "067",
-      "name": "متعب عبد العليم",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s068",
-      "serial": "068",
-      "name": "إياد محمد",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s069",
-      "serial": "069",
-      "name": "علي أحمد ندا",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s070",
-      "serial": "070",
-      "name": "سيف حمادة",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s071",
-      "serial": "071",
-      "name": "يوسف حمادة",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s072",
-      "serial": "072",
-      "name": "عبد الله عبد الرحمن",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s073",
-      "serial": "073",
-      "name": "علي محمد قحطان",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s074",
-      "serial": "074",
-      "name": "وزير علي",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s075",
-      "serial": "075",
-      "name": "مدثر بهاء",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s076",
-      "serial": "076",
-      "name": "فيصل محمد",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s077",
-      "serial": "077",
-      "name": "مختار عرفات",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s078",
-      "serial": "078",
-      "name": "محمد علي",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s079",
-      "serial": "079",
-      "name": "محمد وليد البعداني",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s080",
-      "serial": "080",
-      "name": "عبيد عثمان علي",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s081",
-      "serial": "081",
-      "name": "عبد الرحمن خالد محمد",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s082",
-      "serial": "082",
-      "name": "صالح عاتق",
-      "halaqaId": "h06",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s083",
-      "serial": "083",
-      "name": "مستور قاسم علي",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s084",
-      "serial": "084",
-      "name": "عبد الرحمن عبيد فياض",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s085",
-      "serial": "085",
-      "name": "حازم أحمد نصر",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s086",
-      "serial": "086",
-      "name": "باسم أحمد عبد العزيز",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s087",
-      "serial": "087",
-      "name": "إبراهيم محمد المحمدي",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s088",
-      "serial": "088",
-      "name": "فرات عيسى",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s089",
-      "serial": "089",
-      "name": "حسام عبد الله راجح",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s090",
-      "serial": "090",
-      "name": "مصطفى سالم",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s091",
-      "serial": "091",
-      "name": "عمر سعد حسين",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s092",
-      "serial": "092",
-      "name": "علاء موسى",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s093",
-      "serial": "093",
-      "name": "منتظر موسى",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s094",
-      "serial": "094",
-      "name": "محمد توفيق",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s095",
-      "serial": "095",
-      "name": "آدم محمد",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s096",
-      "serial": "096",
-      "name": "سيف محمد",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s097",
-      "serial": "097",
-      "name": "مصطفى محمود",
-      "halaqaId": "h07",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s098",
-      "serial": "098",
-      "name": "أحمد جميل أحمد",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s099",
-      "serial": "099",
-      "name": "عمار ياسر إبراهيم",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s100",
-      "serial": "100",
-      "name": "خالد محمود",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s101",
-      "serial": "101",
-      "name": "صالح يحيى محمد",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s102",
-      "serial": "102",
-      "name": "محمد باسم يوسف",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s103",
-      "serial": "103",
-      "name": "عبد الله علاء أبو بكر",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s104",
-      "serial": "104",
-      "name": "البراء وائل شاهين",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s105",
-      "serial": "105",
-      "name": "خالد موسى",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s106",
-      "serial": "106",
-      "name": "راشد صالح شوبان",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s107",
-      "serial": "107",
-      "name": "أحمد طارق",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s108",
-      "serial": "108",
-      "name": "محمد أمين",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s109",
-      "serial": "109",
-      "name": "محمد محمود الدخاخني",
-      "halaqaId": "h08",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s110",
-      "serial": "110",
-      "name": "يزيد أسعد",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s111",
-      "serial": "111",
-      "name": "مازن أحمد",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s112",
-      "serial": "112",
-      "name": "معاذ قاعود",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s113",
-      "serial": "113",
-      "name": "لؤي حامد",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s114",
-      "serial": "114",
-      "name": "أحمد تامر",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s115",
-      "serial": "115",
-      "name": "محمد مفيد",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s116",
-      "serial": "116",
-      "name": "أنور منصور",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s117",
-      "serial": "117",
-      "name": "علي أحمد السويري",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s118",
-      "serial": "118",
-      "name": "مالك ياسر",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s119",
-      "serial": "119",
-      "name": "محمد سالم",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s120",
-      "serial": "120",
-      "name": "أحمد محمد طه",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s121",
-      "serial": "121",
-      "name": "إبراهيم رأفت",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s122",
-      "serial": "122",
-      "name": "عبد الرحمن عبد الكريم",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s123",
-      "serial": "123",
-      "name": "عمر أسامة",
-      "halaqaId": "h09",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s124",
-      "serial": "124",
-      "name": "محمد حازم",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s125",
-      "serial": "125",
-      "name": "أنور عبدو",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s126",
-      "serial": "126",
-      "name": "عبيدة علاء",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s127",
-      "serial": "127",
-      "name": "كرم صابر",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s128",
-      "serial": "128",
-      "name": "إياد عماد",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s129",
-      "serial": "129",
-      "name": "قصي عبد الباسط",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s130",
-      "serial": "130",
-      "name": "عبد الرحمن أسامة",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s131",
-      "serial": "131",
-      "name": "محمد عبيد",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s132",
-      "serial": "132",
-      "name": "أنس أحمد",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s133",
-      "serial": "133",
-      "name": "عبد الرحمن رجب",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s134",
-      "serial": "134",
-      "name": "ياسين حمادة",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s135",
-      "serial": "135",
-      "name": "أحمد تيسير",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s136",
-      "serial": "136",
-      "name": "ياسين أحمد",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s137",
-      "serial": "137",
-      "name": "إبراهيم حسين",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s138",
-      "serial": "138",
-      "name": "حمزة حنفي",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s139",
-      "serial": "139",
-      "name": "محمد عنتر",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s140",
-      "serial": "140",
-      "name": "مُندي محمود",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s141",
-      "serial": "141",
-      "name": "عبد الله علي",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s142",
-      "serial": "142",
-      "name": "تميم مازن سامي",
-      "halaqaId": "h10",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s143",
-      "serial": "143",
-      "name": "إياد تيسير",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s144",
-      "serial": "144",
-      "name": "عبد الملك عبد الرحمن",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s145",
-      "serial": "145",
-      "name": "علي عبد الله القاضي",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s146",
-      "serial": "146",
-      "name": "أنس سامي صالح",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s147",
-      "serial": "147",
-      "name": "محمد عثمان حسين",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s148",
-      "serial": "148",
-      "name": "حمزة إيهاب سعيد",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s149",
-      "serial": "149",
-      "name": "عبد الرحمن محمود بديع",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s150",
-      "serial": "150",
-      "name": "عمار أحمد صالح",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s151",
-      "serial": "151",
-      "name": "خالد عبد الرحمن عبد الله",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s152",
-      "serial": "152",
-      "name": "تركي عبد العليم علي",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s153",
-      "serial": "153",
-      "name": "ريان صدام حميد",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s154",
-      "serial": "154",
-      "name": "مشاري محمد قحطان",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s155",
-      "serial": "155",
-      "name": "مصطفى بهاء",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s156",
-      "serial": "156",
-      "name": "أحمد إسحاق غنيدو",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s157",
-      "serial": "157",
-      "name": "مازن بكر",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s158",
-      "serial": "158",
-      "name": "عبد الإله حسين",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s159",
-      "serial": "159",
-      "name": "سامي شريف",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s160",
-      "serial": "160",
-      "name": "محمود سالم",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s161",
-      "serial": "161",
-      "name": "أكرم بشير",
-      "halaqaId": "h11",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s162",
-      "serial": "162",
-      "name": "أمجد تيسير كمال",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s163",
-      "serial": "163",
-      "name": "محمود ضياء السيد",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s164",
-      "serial": "164",
-      "name": "فهد عبد الله سعيد",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s165",
-      "serial": "165",
-      "name": "كرم هاني مهدي",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s166",
-      "serial": "166",
-      "name": "عمر محمد إبراهيم",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s167",
-      "serial": "167",
-      "name": "سيف سامي صالح",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s168",
-      "serial": "168",
-      "name": "عبد القادر ماهر جبر",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s169",
-      "serial": "169",
-      "name": "إياد عبد الرحمن صالح",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s170",
-      "serial": "170",
-      "name": "أحمد محمد إسماعيل",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s171",
-      "serial": "171",
-      "name": "جواد محمد أحمد",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s172",
-      "serial": "172",
-      "name": "مالك محمد",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s173",
-      "serial": "173",
-      "name": "عبد الجبار نبيل",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s174",
-      "serial": "174",
-      "name": "صالح محمد علي",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s175",
-      "serial": "175",
-      "name": "عبد العزيز نهار",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s176",
-      "serial": "176",
-      "name": "أحمد محمد قحطان",
-      "halaqaId": "h12",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s177",
-      "serial": "177",
-      "name": "عبد الله جميل",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s178",
-      "serial": "178",
-      "name": "عمار علاء أبو بكر",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s179",
-      "serial": "179",
-      "name": "عبد الرحمن أحمد عبد الفتاح",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s180",
-      "serial": "180",
-      "name": "كعب عبد الله",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s181",
-      "serial": "181",
-      "name": "موسى عبد الله",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s182",
-      "serial": "182",
-      "name": "غيث عبد الله سعيد",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s183",
-      "serial": "183",
-      "name": "محمد توفيق مطهر",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s184",
-      "serial": "184",
-      "name": "إياد محمد",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s185",
-      "serial": "185",
-      "name": "صالح مختار",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s186",
-      "serial": "186",
-      "name": "خالد مختار",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s187",
-      "serial": "187",
-      "name": "محمود أحمد السويري",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s188",
-      "serial": "188",
-      "name": "لؤي موفق",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s189",
-      "serial": "189",
-      "name": "حسين مختار",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s190",
-      "serial": "190",
-      "name": "مصطفى محمد علي",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s191",
-      "serial": "191",
-      "name": "عمار شريف",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s192",
-      "serial": "192",
-      "name": "محسن الذماري",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s193",
-      "serial": "193",
-      "name": "محمد الذماري",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s194",
-      "serial": "194",
-      "name": "عبد الله محمد",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s195",
-      "serial": "195",
-      "name": "طارق إسلام",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    },
-    {
-      "id": "s196",
-      "serial": "196",
-      "name": "عبد الله المزا",
-      "halaqaId": "h13",
-      "grade": "",
-      "attendance": {}
-    }
+    {"id":"s001","serial":"1","name":"أحمد عصام","halaqaId":"h01","grade":"","attendance":{}},
+    {"id":"s002","serial":"2","name":"أحمد ضياء","halaqaId":"h01","grade":"","attendance":{}},
+    {"id":"s003","serial":"3","name":"أحمد أسامة","halaqaId":"h01","grade":"","attendance":{}},
+    {"id":"s004","serial":"4","name":"مهند سيد","halaqaId":"h01","grade":"","attendance":{}},
+    {"id":"s005","serial":"5","name":"إسلام حامد","halaqaId":"h01","grade":"","attendance":{}},
+    {"id":"s006","serial":"6","name":"عبد الرحمن با حسين","halaqaId":"h01","grade":"","attendance":{}},
+    {"id":"s007","serial":"7","name":"يوسف مجدي شندي","halaqaId":"h01","grade":"","attendance":{}},
+    {"id":"s008","serial":"8","name":"أحمد علي","halaqaId":"h01","grade":"","attendance":{}},
+    {"id":"s009","serial":"9","name":"إسماعيل بسام","halaqaId":"h02","grade":"","attendance":{}},
+    {"id":"s010","serial":"10","name":"محمد ضياء","halaqaId":"h02","grade":"","attendance":{}},
+    {"id":"s011","serial":"11","name":"حسن بركات","halaqaId":"h02","grade":"","attendance":{}},
+    {"id":"s012","serial":"12","name":"منصور قاسم","halaqaId":"h02","grade":"","attendance":{}},
+    {"id":"s013","serial":"13","name":"يوسف أحمد","halaqaId":"h02","grade":"","attendance":{}},
+    {"id":"s014","serial":"14","name":"البراء محمد عاطف","halaqaId":"h02","grade":"","attendance":{}},
+    {"id":"s015","serial":"15","name":"عمر رمضان","halaqaId":"h02","grade":"","attendance":{}},
+    {"id":"s016","serial":"16","name":"محمود توفيق الشعيبي","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s017","serial":"17","name":"عمرو محمد علام","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s018","serial":"18","name":"محمد حامد شعبان","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s019","serial":"19","name":"فارس علي يحيى","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s020","serial":"20","name":"يوسف سامي محمد","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s021","serial":"21","name":"عبد الله وائل شاهين","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s022","serial":"22","name":"محمد معمر","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s023","serial":"23","name":"ناصر منصور","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s024","serial":"24","name":"مؤيد جمال","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s025","serial":"25","name":"خالد وليد البعداني","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s026","serial":"26","name":"يوسف أسامة","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s027","serial":"27","name":"خالد رأفت","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s028","serial":"28","name":"عبد الله محمد الطارقي","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s029","serial":"29","name":"إسماعيل عيسى","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s030","serial":"30","name":"عمرو عصام","halaqaId":"h03","grade":"","attendance":{}},
+    {"id":"s031","serial":"31","name":"علي محمد علي","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s032","serial":"32","name":"معاذ محمد مبروك","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s033","serial":"33","name":"فهد علي الفتح","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s034","serial":"34","name":"عمر محمد أبكر","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s035","serial":"35","name":"زياد محمد إبراهيم","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s036","serial":"36","name":"مصطفى محمد طه","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s037","serial":"37","name":"ريان صالح شوبان","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s038","serial":"38","name":"ريان لهدان","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s039","serial":"39","name":"فارس محمد عبد الرحمن","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s040","serial":"40","name":"صالح أكرم الخراز","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s041","serial":"41","name":"توفيق مطهر","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s042","serial":"42","name":"أحمد هلال اليافعي","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s043","serial":"43","name":"عبد القادر صالح","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s044","serial":"44","name":"أمين علي محمد","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s045","serial":"45","name":"إبراهيم عيسى قوري","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s046","serial":"46","name":"أسامة محمد سعد","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s047","serial":"47","name":"مجدي طارق","halaqaId":"h04","grade":"","attendance":{}},
+    {"id":"s048","serial":"48","name":"محمد أكرم الخراز","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s049","serial":"49","name":"عمر سامي محمد","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s050","serial":"50","name":"زياد محمد محمود","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s051","serial":"51","name":"كريم حامد عامر","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s052","serial":"52","name":"عبد الرحمن محمد قاعود","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s053","serial":"53","name":"فارس عبد الله القاضي","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s054","serial":"54","name":"أحمد محمد فيصل","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s055","serial":"55","name":"أنس القاضي","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s056","serial":"56","name":"مساعد قاسم الصهولي","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s057","serial":"57","name":"مشعل عبد القادر حدير","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s058","serial":"58","name":"إبراهيم النمر","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s059","serial":"59","name":"عبد الملك حسين","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s060","serial":"60","name":"صادق عبد القادر حدير","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s061","serial":"61","name":"سامح أسامة","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s062","serial":"62","name":"أسامة عبد الله راجح","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s063","serial":"63","name":"يزن عمر يوسف","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s064","serial":"64","name":"نهاد عمر الأهدل","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s065","serial":"65","name":"محمد علي","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s066","serial":"66","name":"عبد العزيز هدير","halaqaId":"h05","grade":"","attendance":{}},
+    {"id":"s067","serial":"67","name":"متعب عبد العليم","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s068","serial":"68","name":"إياد محمد","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s069","serial":"69","name":"علي أحمد ندا","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s070","serial":"70","name":"سيف حمادة","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s071","serial":"71","name":"يوسف حمادة","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s072","serial":"72","name":"عبد الله عبد الرحمن","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s073","serial":"73","name":"علي محمد قحطان","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s074","serial":"74","name":"وزير علي","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s075","serial":"75","name":"مدثر بهاء","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s076","serial":"76","name":"فيصل محمد","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s077","serial":"77","name":"مختار عرفات","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s078","serial":"78","name":"محمد علي","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s079","serial":"79","name":"محمد وليد البعداني","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s080","serial":"80","name":"عبيد عثمان علي","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s081","serial":"81","name":"عبد الرحمن خالد محمد","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s082","serial":"82","name":"صالح عاتق","halaqaId":"h06","grade":"","attendance":{}},
+    {"id":"s083","serial":"83","name":"مستور قاسم علي","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s084","serial":"84","name":"عبد الرحمن عبيد فياض","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s085","serial":"85","name":"حازم أحمد نصر","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s086","serial":"86","name":"باسم أحمد عبد العزيز","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s087","serial":"87","name":"إبراهيم محمد المحمدي","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s088","serial":"88","name":"فرات عيسى","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s089","serial":"89","name":"حسام عبد الله راجح","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s090","serial":"90","name":"مصطفى سالم","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s091","serial":"91","name":"عمر سعد حسين","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s092","serial":"92","name":"علاء موسى","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s093","serial":"93","name":"منتظر موسى","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s094","serial":"94","name":"محمد توفيق","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s095","serial":"95","name":"آدم محمد","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s096","serial":"96","name":"سيف محمد","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s097","serial":"97","name":"مصطفى محمود","halaqaId":"h07","grade":"","attendance":{}},
+    {"id":"s098","serial":"98","name":"أحمد جميل أحمد","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s099","serial":"99","name":"عمار ياسر إبراهيم","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s100","serial":"100","name":"خالد محمود","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s101","serial":"101","name":"صالح يحيى محمد","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s102","serial":"102","name":"محمد باسم يوسف","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s103","serial":"103","name":"عبد الله علاء أبو بكر","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s104","serial":"104","name":"البراء وائل شاهين","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s105","serial":"105","name":"خالد موسى","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s106","serial":"106","name":"راشد صالح شوبان","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s107","serial":"107","name":"أحمد طارق","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s108","serial":"108","name":"محمد أمين","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s109","serial":"109","name":"محمد محمود الدخاخني","halaqaId":"h08","grade":"","attendance":{}},
+    {"id":"s110","serial":"110","name":"يزيد أسعد","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s111","serial":"111","name":"مازن أحمد","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s112","serial":"112","name":"معاذ قاعود","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s113","serial":"113","name":"لؤي حامد","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s114","serial":"114","name":"أحمد تامر","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s115","serial":"115","name":"محمد مفيد","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s116","serial":"116","name":"أنور منصور","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s117","serial":"117","name":"علي أحمد السويري","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s118","serial":"118","name":"مالك ياسر","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s119","serial":"119","name":"محمد سالم","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s120","serial":"120","name":"أحمد محمد طه","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s121","serial":"121","name":"إبراهيم رأفت","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s122","serial":"122","name":"عبد الرحمن عبد الكريم","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s123","serial":"123","name":"عمر أسامة","halaqaId":"h09","grade":"","attendance":{}},
+    {"id":"s124","serial":"124","name":"محمد حازم","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s125","serial":"125","name":"أنور عبدو","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s126","serial":"126","name":"عبيدة علاء","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s127","serial":"127","name":"كرم صابر","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s128","serial":"128","name":"إياد عماد","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s129","serial":"129","name":"قصي عبد الباسط","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s130","serial":"130","name":"عبد الرحمن أسامة","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s131","serial":"131","name":"محمد عبيد","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s132","serial":"132","name":"أنس أحمد","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s133","serial":"133","name":"عبد الرحمن رجب","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s134","serial":"134","name":"ياسين حمادة","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s135","serial":"135","name":"أحمد تيسير","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s136","serial":"136","name":"ياسين أحمد","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s137","serial":"137","name":"إبراهيم حسين","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s138","serial":"138","name":"حمزة حنفي","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s139","serial":"139","name":"محمد عنتر","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s140","serial":"140","name":"مُندي محمود","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s141","serial":"141","name":"عبد الله علي","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s142","serial":"142","name":"تميم مازن سامي","halaqaId":"h10","grade":"","attendance":{}},
+    {"id":"s143","serial":"143","name":"إياد تيسير","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s144","serial":"144","name":"عبد الملك عبد الرحمن","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s145","serial":"145","name":"علي عبد الله القاضي","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s146","serial":"146","name":"أنس سامي صالح","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s147","serial":"147","name":"محمد عثمان حسين","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s148","serial":"148","name":"حمزة إيهاب سعيد","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s149","serial":"149","name":"عبد الرحمن محمود بديع","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s150","serial":"150","name":"عمار أحمد صالح","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s151","serial":"151","name":"خالد عبد الرحمن عبد الله","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s152","serial":"152","name":"تركي عبد العليم علي","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s153","serial":"153","name":"ريان صدام حميد","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s154","serial":"154","name":"مشاري محمد قحطان","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s155","serial":"155","name":"مصطفى بهاء","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s156","serial":"156","name":"أحمد إسحاق غنيدو","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s157","serial":"157","name":"مازن بكر","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s158","serial":"158","name":"عبد الإله حسين","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s159","serial":"159","name":"سامي شريف","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s160","serial":"160","name":"محمود سالم","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s161","serial":"161","name":"أكرم بشير","halaqaId":"h11","grade":"","attendance":{}},
+    {"id":"s162","serial":"162","name":"أمجد تيسير كمال","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s163","serial":"163","name":"محمود ضياء السيد","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s164","serial":"164","name":"فهد عبد الله سعيد","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s165","serial":"165","name":"كرم هاني مهدي","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s166","serial":"166","name":"عمر محمد إبراهيم","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s167","serial":"167","name":"سيف سامي صالح","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s168","serial":"168","name":"عبد القادر ماهر جبر","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s169","serial":"169","name":"إياد عبد الرحمن صالح","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s170","serial":"170","name":"أحمد محمد إسماعيل","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s171","serial":"171","name":"جواد محمد أحمد","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s172","serial":"172","name":"مالك محمد","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s173","serial":"173","name":"عبد الجبار نبيل","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s174","serial":"174","name":"صالح محمد علي","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s175","serial":"175","name":"عبد العزيز نهار","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s176","serial":"176","name":"أحمد محمد قحطان","halaqaId":"h12","grade":"","attendance":{}},
+    {"id":"s177","serial":"177","name":"عبد الله جميل","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s178","serial":"178","name":"عمار علاء أبو بكر","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s179","serial":"179","name":"عبد الرحمن أحمد عبد الفتاح","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s180","serial":"180","name":"كعب عبد الله","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s181","serial":"181","name":"موسى عبد الله","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s182","serial":"182","name":"غيث عبد الله سعيد","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s183","serial":"183","name":"محمد توفيق مطهر","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s184","serial":"184","name":"إياد محمد","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s185","serial":"185","name":"صالح مختار","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s186","serial":"186","name":"خالد مختار","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s187","serial":"187","name":"محمود أحمد السويري","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s188","serial":"188","name":"لؤي موفق","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s189","serial":"189","name":"حسين مختار","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s190","serial":"190","name":"مصطفى محمد علي","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s191","serial":"191","name":"عمار شريف","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s192","serial":"192","name":"محسن الذماري","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s193","serial":"193","name":"محمد الذماري","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s194","serial":"194","name":"عبد الله محمد","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s195","serial":"195","name":"طارق إسلام","halaqaId":"h13","grade":"","attendance":{}},
+    {"id":"s196","serial":"196","name":"عبد الله المزا","halaqaId":"h13","grade":"","attendance":{}}
   ]
 }

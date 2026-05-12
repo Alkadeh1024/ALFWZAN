@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 </head>
-<body data-role="admin">
+<body>
   <div id="headerSlot"></div>
   <main>
     <div class="container">
@@ -53,6 +53,7 @@
             <a href="#act" data-tab="act">الأنشطة</a>
             <a href="#halaqat" data-tab="halaqat">الحلقات</a>
             <a href="#students" data-tab="students">الطلاب</a>
+            <a href="#reports" data-tab="reports">التقارير الشهرية</a>
             <a href="#settings" data-tab="settings">الإعدادات والشعار</a>
           </aside>
           <section class="dash-main">
@@ -173,6 +174,22 @@
               <div id="stuList" style="margin-top:12px" data-testid="stu-list"></div>
             </div>
 
+            <div class="tab" id="tab-reports">
+              <h2>التقارير الشهرية</h2>
+              <p class="muted">اختر الشهر وحلقة معينة (أو «كل الحلقات») لتحميل ملف Excel/CSV يحتوي ملخص حضور كل طالب وتوزيع تقديرات الحفظ.</p>
+              <div class="row">
+                <div class="field"><label>الشهر</label><input type="month" id="reportMonthAdmin" data-testid="report-month-admin"/></div>
+                <div class="field"><label>الحلقة (اختياري)</label>
+                  <select id="reportHalaqaAdmin" data-testid="report-halaqa-admin"><option value="">— كل الحلقات —</option></select></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+                <button class="btn btn-primary" id="reportDownloadAdmin" data-testid="report-download-admin">⤓ تحميل التقرير المُجمَّع (ملف واحد)</button>
+                <button class="btn btn-ghost" id="reportPreviewAdmin" data-testid="report-preview-admin">عرض الملخص في الصفحة</button>
+              </div>
+              <div id="reportSummaryAdmin" class="report-summary" data-testid="report-summary-admin"></div>
+            </div>
+
+
             <div class="tab" id="tab-settings">
               <h2>الإعدادات العامة</h2>
               <div class="field"><label>اسم المركز (يظهر في الرأس)</label><input type="text" id="setName" data-testid="set-name"/></div>
@@ -216,15 +233,13 @@
         <div class="dash-topbar">
           <div>
             <h1 class="dash-title">لوحة الشيخ — التحضير والتقدير</h1>
-            <p class="muted" style="margin:4px 0 0">يمكنك التحضير وتسجيل تقدير الحفظ للطلاب فقط. لا يمكن إضافة أو تعديل بيانات أخرى.</p>
+            <p class="muted" style="margin:4px 0 0">سجِّل الحضور والتقدير لطلاب حلقتك. <b>الحفظ يتم تلقائياً</b> فور الضغط على أي زر.</p>
           </div>
           <div class="topbar-actions">
-            <button class="btn btn-accent" id="sheikhPublishBtn" data-testid="sheikh-publish-btn">نشر التغييرات إلى GitHub</button>
-            <button class="btn btn-ghost btn-sm" id="sheikhExportBtn" data-testid="sheikh-export-btn">تصدير ملف</button>
+            <span class="pill pill-ok" data-testid="sheikh-autosave-pill">✓ الحفظ التلقائي مفعَّل</span>
             <button class="btn btn-ghost btn-sm" id="sheikhLogoutBtn" data-testid="sheikh-logout-btn">خروج</button>
           </div>
         </div>
-        <div id="sheikhPublishStatus" class="publish-status" data-testid="sheikh-publish-status"></div>
         <div class="sheikh-wrap">
           <div class="field"><label>اختر الحلقة</label>
             <select id="sheikhHalaqa" data-testid="sheikh-halaqa-select"></select></div>
@@ -240,8 +255,8 @@
     </div>
   </main>
   <div id="footerSlot"></div>
-  <script src="js/data.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/common.js?v=4"></script>
+  <script src="js/admin.js?v=4"></script>
 </body>
 </html>
